@@ -5,10 +5,12 @@ import Footer from "./components/Footer";
 import Reveals from "./components/Reveals";
 import "./globals.css";
 
-const instrumentSans = localFont({
-  src: "./fonts/InstrumentSans.woff2",
-  variable: "--font-instrument-sans",
-  weight: "400 700",
+const archivo = localFont({
+  src: "./fonts/Archivo.woff2",
+  variable: "--font-archivo",
+  weight: "400 800",
+  // Headings use the wide end of the font.
+  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
 });
 
 export const metadata: Metadata = {
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Raniel Roque",
   },
   description:
-    "Raniel Roque is an IT and full-stack developer in Tarlac, Philippines, building web applications with Laravel, React and Next.js.",
+    "Raniel Roque is an IT and full-stack developer in Tarlac, Philippines, building web applications with Laravel, React, and Next.js.",
 };
 
 // Runs before first paint: a saved light theme does not flash dark, and reveals only hide content when scripts work.
@@ -31,7 +33,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${instrumentSans.variable}`}
+      className={`dark ${archivo.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

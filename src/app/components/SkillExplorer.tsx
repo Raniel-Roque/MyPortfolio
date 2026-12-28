@@ -13,7 +13,7 @@ const isUsed = (skill: string) => usedIn(skill).length > 0;
 function Results({ skill }: { skill: string }) {
   return (
     <GlassCard className="p-5 sm:p-7">
-      <h3 className="text-xl">Built with {skill}</h3>
+      <h3 className="type-label">Built with {skill}</h3>
       <ul key={skill} className="mt-4 space-y-1">
         {usedIn(skill).map((project, i) => {
           const cover = project.shots[project.cover];

@@ -33,14 +33,14 @@ export const projects: Project[] = [
     kinds: ['web'],
     tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS'],
     title: 'Farm Visit Portal (FVP)',
-    short: 'A farm visit slip system that lets security manage users, locations and visit slips in one place.',
+    short: 'A farm visit slip system that lets security manage users, locations, and visit slips in one place.',
     summary:
       'A farm visit slip management system developed for security that includes the management of users, locations, and farm visit slips. The system reduced manual processing time and improved security tracking across 5+ farm locations.',
     client: BROOKSIDE,
-    date: 'February 2026',
+    date: 'Feb 2026',
     shots: [
       { src: `${img}fvp/Dashboard.png`, w: 1912, h: 910, caption: 'Admin dashboard' },
-      { src: `${img}fvp/Guard.png`, w: 1907, h: 922, caption: "Today's permits, as a guard sees them" },
+      { src: `${img}fvp/Guard.png`, w: 1907, h: 922, caption: 'Today’s permits, as a guard sees them' },
       { src: `${img}fvp/Landing.png`, w: 1907, h: 907, caption: 'Choosing a farm location' },
       { src: `${img}fvp/Permits.png`, w: 1920, h: 910, caption: 'Permit list' },
     ],
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     summary:
       'An IoT-based fire detection system using Arduino and Firebase for real-time monitoring and alerts. The system achieved 95% detection accuracy in testing, with alerts within 2 seconds of hazard detection.',
     client: 'Freelance commission',
-    date: 'February 2026',
+    date: 'Feb 2026',
     shots: [
       { src: `${img}intellifire/Landing.png`, w: 1896, h: 906, caption: 'Latest alerts and fire exit maps' },
       { src: `${img}intellifire/Home.png`, w: 1897, h: 918, caption: 'Notification log' },
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     summary:
       'An intelligent hatchery management system that analyzes form submissions to identify patterns and optimize hatching processes. It uses artificial intelligence (AI) to provide insights and recommendations for different hatchery operations, reducing the time needed to read and analyze data manually by about 95%.',
     client: BROOKSIDE,
-    date: 'Jan 2026 — Feb 2026',
+    date: 'Jan 2026 – Feb 2026',
     shots: [
       { src: `${img}intellihatch/Dashboard.png`, w: 1912, h: 923, caption: 'Admin dashboard' },
       { src: `${img}intellihatch/Form.png`, w: 1900, h: 920, caption: 'Incubator routine checklist' },
@@ -132,11 +132,11 @@ export const projects: Project[] = [
     kinds: ['web'],
     tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS'],
     title: 'Digital Disinfection Slip System (DDSS)',
-    short: 'Tracks truck disinfection at farm facilities. Guards follow trips on a phone, and admins manage trucks, locations and reports.',
+    short: 'Tracks truck disinfection at farm facilities. Guards follow trips on a phone, and admins manage trucks, locations, and reports.',
     summary:
       'A digital disinfection slip system for tracking truck disinfection at agricultural facilities. The system digitized 100% of disinfection tracking processes, eliminating paper waste and improving audit compliance.',
     client: BROOKSIDE,
-    date: 'Dec 2025 — Jan 2026',
+    date: 'Dec 2025 – Jan 2026',
     shots: [
       { src: `${img}ddss/Landing.png`, w: 1897, h: 915, caption: 'Choosing a location' },
       { src: `${img}ddss/Admin.png`, w: 1901, h: 922, caption: 'Admin dashboard' },
@@ -165,11 +165,11 @@ export const projects: Project[] = [
     kinds: ['web'],
     tech: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS'],
     title: 'DocTask',
-    short: 'My capstone: a progressive web app where student teams write documents, track tasks and get adviser feedback together.',
+    short: 'My capstone: a progressive web app where student teams write documents, track tasks, and get adviser feedback together.',
     summary:
       'A collaborative documentation and project management platform for admins, advisers, and students taking part in capstone projects. The application supported 50+ student teams with real-time collaboration, reducing project documentation time by 40%.',
     client: 'Personal project',
-    date: 'Dec 2024 — Nov 2025',
+    date: 'Dec 2024 – Nov 2025',
     shots: [
       { src: `${img}doctask/Student.png`, w: 512, h: 288, caption: 'Student home with document progress' },
       { src: `${img}doctask/Login.png`, w: 512, h: 288, caption: 'Login' },
@@ -204,7 +204,7 @@ export const projects: Project[] = [
     summary:
       'An Android application developed as a messaging app using Flutter and Firebase. Messages sync in real time.',
     client: 'Personal project',
-    date: 'Oct 2024 — Nov 2024',
+    date: 'Oct 2024 – Nov 2024',
     shots: [
       { src: `${img}whispr/Logo.png`, w: 512, h: 512, caption: 'Logo' },
       { src: `${img}whispr/Login.jpg`, w: 230, h: 512, caption: 'Sign in' },
@@ -236,7 +236,7 @@ export const projects: Project[] = [
     summary:
       'A comedic narrative-driven game built with Unity and C# that features branching storylines and player choice mechanics. Plot your way through unpredictable scenarios, outrageous consequences, and bizarre cutscenes, all driven by your choices.',
     client: 'Personal project',
-    date: 'March — April 2025',
+    date: 'Mar 2025 – Apr 2025',
     shots: [1, 2, 3, 4].map((n) => ({
       src: `${img}last-slice/Preview${n}.png`,
       w: 794,

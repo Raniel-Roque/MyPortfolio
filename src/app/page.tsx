@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import Certificates from './components/Certificates';
 import CopyEmail from './components/CopyEmail';
 import GlassCard from './components/GlassCard';
@@ -55,7 +55,7 @@ const opening = [showcase[1], showcase[0], showcase[2]].map(({ project, name, re
 }));
 
 const experience =
-  'I developed and deployed three web applications for farm visits, disinfection tracking and AI-powered hatchery analysis. DDSS digitized 100% of disinfection tracking. IntelliHatch cut manual data analysis time by about 95%.'.split(' ');
+  'I developed and deployed three web applications for farm visits, disinfection tracking, and AI-powered hatchery analysis. DDSS digitized 100% of disinfection tracking. IntelliHatch cut manual data analysis time by about 95%.'.split(' ');
 
 const others = ['intellifire', 'last-slice', 'doctask', 'whispr'].map(getProject);
 
@@ -64,10 +64,10 @@ export default function Home() {
     <>
       <PixelStage
         apps={opening}
-        title={<h1 className="text-[clamp(2.9rem,7.6vw,6rem)] leading-[0.98]">Hi, I&apos;m Raniel Roque</h1>}
+        title={<h1 className="type-hero">Hi, I’m Raniel Roque</h1>}
       >
         <p className="max-w-[42ch] text-lg leading-relaxed text-mute">
-          I&apos;m an IT and full-stack developer in Tarlac, Philippines. I built and deployed three web apps for Brookside Group of Companies with Laravel, and I also work with React and Next.js.
+          I’m an IT and full-stack developer in Tarlac, Philippines. I built and deployed three web apps for Brookside Group of Companies with Laravel, and I also work with React and Next.js.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/#projects" className="button button-main">
@@ -81,12 +81,12 @@ export default function Home() {
 
       <div id="projects">
         <section className="wrap pt-20 md:pt-28">
-          <h2 className="section-title mb-12 max-w-[24ch] lg:mb-16">Three apps deployed at Brookside Group of Companies</h2>
+          <h2 className="type-section mb-12 max-w-[24ch] lg:mb-16">Three apps deployed at Brookside Group of Companies</h2>
           <Showcase items={showcase} />
         </section>
 
         <section className="wrap pt-28 md:pt-36">
-          <h2 className="section-title mb-10 md:mb-14">Other projects</h2>
+          <h2 className="type-section mb-10 md:mb-14">Other projects</h2>
           <ProjectIndex projects={others} />
         </section>
       </div>
@@ -94,28 +94,30 @@ export default function Home() {
       <section id="experience" className="wrap pt-28 md:pt-44">
         <GlassCard className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[4fr_8fr] lg:gap-14 lg:p-14">
           <div>
-            <h2 className="text-3xl leading-tight md:text-4xl">Work experience</h2>
+            <h2 className="type-section">Work experience</h2>
             <p className="mt-6 text-lg font-semibold">Brookside Group of Companies</p>
             <p className="mt-1 text-mute">IT / Web Developer, internship (OJT)</p>
-            <p className="text-mute">Nov 2025 — Feb 2026</p>
+            <p className="text-mute">Nov 2025 – Feb 2026</p>
           </div>
           <div>
-            <p className="lit text-2xl font-medium leading-snug md:text-[2rem]">
+            <p className="lit text-2xl font-medium leading-snug tracking-[-0.012em] md:text-[1.875rem]">
               {experience.map((word, i) => (
-                <span key={i} style={{ '--w': i / experience.length } as CSSProperties}>
-                  {word}{' '}
-                </span>
+                <Fragment key={i}>
+                  <span className="whitespace-nowrap" style={{ '--w': i / experience.length } as CSSProperties}>
+                    {word}
+                  </span>{' '}
+                </Fragment>
               ))}
             </p>
             <p className="mt-8 max-w-[62ch] text-lg leading-relaxed text-mute">
-              I built them with the TALL Stack (Tailwind CSS, Alpine.js, Laravel and Livewire). My work covered the frontend interfaces, server-side logic and database-backed features for guards, users and permits across 5+ farm locations.
+              I built them with the TALL Stack (Tailwind CSS, Alpine.js, Laravel, and Livewire). My work covered the frontend interfaces, server-side logic, and database-backed features for guards, users, and permits across 5+ farm locations.
             </p>
           </div>
         </GlassCard>
       </section>
 
       <section id="skills" className="wrap pt-28 md:pt-44">
-        <h2 className="section-title">Technical skills</h2>
+        <h2 className="type-section">Technical skills</h2>
         <p className="mt-4 text-lg text-mute">Choose an underlined skill to see where I used it.</p>
         <SkillExplorer />
       </section>
@@ -132,20 +134,20 @@ export default function Home() {
           />
         </div>
         <div>
-          <h2 className="section-title max-w-[20ch]">Cum Laude and Programmer of the Year</h2>
-          <h3 className="mt-10 text-xl md:text-2xl">Bachelor of Science in Information Technology</h3>
+          <h2 className="type-section max-w-[20ch]">Cum Laude and Programmer of the Year</h2>
+          <h3 className="mt-10 type-label">Bachelor of Science in Information Technology</h3>
           <p className="mt-2 text-mute">Dominican College of Tarlac, Inc., 2026</p>
           <p className="mt-4 max-w-[52ch] text-lg leading-relaxed">
             Best in Programming, Networking, Web Design and Development, and Internship.
           </p>
-          <h3 className="mt-10 border-t border-line pt-8 text-xl md:text-2xl">Accountancy, Business, and Management (ABM)</h3>
+          <h3 className="mt-10 border-t border-line pt-8 type-label">Accountancy, Business, and Management (ABM)</h3>
           <p className="mt-2 text-mute">Sto. Niño Academy, 2022</p>
           <p className="mt-4 text-lg leading-relaxed">High Honor Student.</p>
         </div>
       </section>
 
       <section className="wrap pt-28 md:pt-44">
-        <h2 className="section-title mb-10">Certificates</h2>
+        <h2 className="type-section mb-10">Certificates</h2>
         <Certificates />
       </section>
 
@@ -155,7 +157,7 @@ export default function Home() {
       <section id="contact" className="on-crimson">
         <div className="wrap pb-16 pt-10 md:pb-24 md:pt-14 lg:grid lg:grid-cols-[8fr_4fr] lg:items-end lg:gap-14">
           <div>
-            <h2 className="text-5xl md:text-8xl">Contact me</h2>
+            <h2 className="type-hero">Contact me</h2>
             <p className="mt-4 max-w-[46ch] text-lg leading-relaxed">
               Hiring a developer, or need something built? Send me an email.
             </p>

@@ -27,7 +27,7 @@ export default async function ProjectPage({ params }: Props) {
       </Link>
       <header className="enter mt-4 grid gap-6 lg:grid-cols-2 lg:gap-14">
         <div>
-          <h1 className="text-4xl leading-[1.08] md:text-6xl">{project.title}</h1>
+          <h1 className="type-page">{project.title}</h1>
           <p className="mt-5 text-mute">
             {project.client}, {project.date}
           </p>
@@ -50,7 +50,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="mt-20 grid gap-12 md:mt-28 md:grid-cols-2 lg:gap-14">
         {project.sections.map((section) => (
           <section key={section.heading} data-reveal>
-            <h2 className="text-2xl md:text-3xl">{section.heading}</h2>
+            <h2 className="type-item">{section.heading}</h2>
             {section.body.map((text) => (
               <p key={text} className="mt-4 max-w-[60ch] text-lg leading-relaxed text-mute">
                 {text}
@@ -62,7 +62,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <nav aria-label="Next project" className="mt-20 border-t border-line pt-10 md:mt-28">
         <p className="text-mute">Next project</p>
-        <Link href={`/projects/${next.slug}`} className="mt-1 inline-block py-1 text-3xl font-semibold transition-colors hover:text-accent md:text-4xl">
+        <Link href={`/projects/${next.slug}`} className="mt-1 inline-block py-1 type-section transition-colors hover:text-accent">
           {next.title}
         </Link>
       </nav>

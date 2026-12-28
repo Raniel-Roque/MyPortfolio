@@ -53,7 +53,7 @@ export default function Certificates() {
               }`}
             >
               <span className="font-medium">{c.title}</span>
-              <span className="shrink-0 text-sm">{c.date}</span>
+              <span className="shrink-0 text-sm tabular-nums">{c.date}</span>
             </button>
           </li>
         ))}

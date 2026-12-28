@@ -14,7 +14,7 @@ module.exports = {
         accent: 'rgb(var(--accent) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['var(--font-instrument-sans)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
       },
     },
   },

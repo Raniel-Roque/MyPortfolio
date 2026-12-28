@@ -18,14 +18,15 @@ colors:
   cell-light: "#e1e4ec"
   crimson: "#d4284d"
 typography:
-  display:
-    fontFamily: Instrument Sans
-    fontWeight: 700
-    fontSize: clamp(2.9rem, 7.6vw, 6rem)
-    letterSpacing: -0.035em
+  heading:
+    fontFamily: Archivo
+    fontWeight: 800
+    fontStretch: 118%
+    letterSpacing: -0.03em
   body:
-    fontFamily: Instrument Sans
+    fontFamily: Archivo
     fontWeight: 400
+    fontStretch: 100%
     fontSize: 1.125rem
     lineHeight: 1.625
 rounded:
@@ -46,7 +47,22 @@ Tokens live in `src/app/globals.css`. Dark is the default; light is a switch.
 
 ## Type
 
-One family, Instrument Sans, stored in `src/app/fonts/`. Headings are weight 700 with tight spacing. To change the font, replace the file and its path in `src/app/layout.tsx`.
+One family, Archivo, stored in `src/app/fonts/`. Headings use its wide, heavy end; body text uses the normal width. Use the classes in `globals.css`, not one-off sizes:
+
+- `.type-hero` the opening line and Contact me
+- `.type-page` project titles
+- `.type-section` section headings
+- `.type-item` headings inside a section
+- `.type-label` small headings, such as a degree
+- `.type-name` the name in the header
+
+## Lettering
+
+- Sentence case for headings, buttons, menus and captions: "Work experience", not "Work Experience". Never all capitals.
+- Names keep their own capitals: products, companies, degrees, awards, certificates.
+- Commas before the last item in a list: "Laravel, React, and Next.js".
+- Months are three letters: "Feb 2026". Ranges use an en dash: "Nov 2025 – Feb 2026".
+- Curly apostrophes: I’m, not I'm.
 
 ## Shape
 

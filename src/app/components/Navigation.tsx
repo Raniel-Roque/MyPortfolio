@@ -57,7 +57,7 @@ export default function Navigation() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 glass glass-top">
         <div className="wrap flex h-16 items-center justify-between md:h-20">
-          <Link href="/" className="flex min-h-11 items-center gap-2 text-lg font-bold tracking-[-0.03em]">
+          <Link href="/" className="flex min-h-11 items-center gap-2 type-name">
             Raniel Roque
             <span aria-hidden="true" className="h-2.5 w-2.5 bg-crimson" />
           </Link>

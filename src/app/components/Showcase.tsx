@@ -101,7 +101,7 @@ export default function Showcase({ items }: { items: Item[] }) {
             key={item.project.slug}
             className={`transition-opacity duration-500 lg:flex lg:min-h-[78vh] lg:flex-col lg:justify-center ${i === at ? '' : 'lg:opacity-75'}`}
           >
-            <h3 className="text-2xl leading-tight md:text-3xl">{item.project.title}</h3>
+            <h3 className="type-item">{item.project.title}</h3>
             <p className="mt-2 text-mute">{item.project.date}</p>
             <p className="mt-4 max-w-[44ch] text-lg leading-relaxed">{item.project.short}</p>
             <p className="mt-3 max-w-[44ch] text-lg font-semibold leading-relaxed">{item.result}</p>

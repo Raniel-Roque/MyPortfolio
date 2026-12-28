@@ -26,7 +26,7 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
               <Link
                 href={`/projects/${project.slug}`}
                 onFocus={() => setAt(i)}
-                className={`block text-3xl font-semibold tracking-[-0.02em] transition-colors after:absolute after:inset-0 lg:py-7 lg:text-6xl ${
+                className={`type-page block transition-colors after:absolute after:inset-0 lg:py-7 ${
                   i === at ? 'lg:text-accent' : 'lg:text-mute'
                 }`}
               >
