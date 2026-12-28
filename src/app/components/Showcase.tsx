@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Project, Shot } from '../data/projects';
 import ExpandMark from './ExpandMark';
+import Icon from './Icon';
 import PixelBits from './PixelBits';
 import Viewer from './Viewer';
 
@@ -113,6 +114,7 @@ export default function Showcase({ items }: { items: Item[] }) {
               <PixelBits className="transition-transform duration-300 group-hover:-translate-x-6" />
               <Link href={`/projects/${item.project.slug}`} aria-label={`View project: ${item.project.title}`} className="button button-glass">
                 View project
+                <Icon name="right" className="h-[18px] w-[18px] transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
             <div className="mt-9 lg:hidden">

@@ -140,7 +140,7 @@
   }
 
   .button {
-    @apply inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-control px-6 text-base font-semibold transition-colors;
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-control px-6 text-base font-semibold transition-colors;
   }
 
   .button-main {
@@ -453,6 +453,33 @@ dialog[data-flying] .viewer-scroll {
 
 @keyframes blink {
   50% {
+    opacity: 0;
+  }
+}
+
+/* Pixel pictures before the main headings. */
+.pixel-icon {
+  display: inline-block;
+  width: 0.92em;
+  height: 0.92em;
+  margin-right: 0.3em;
+  vertical-align: -0.12em;
+}
+
+.empty-square {
+  opacity: 0.1;
+}
+
+.lit-square {
+  fill: rgb(var(--accent));
+}
+
+.arriving rect {
+  animation: arrive 0.12s linear backwards;
+}
+
+@keyframes arrive {
+  from {
     opacity: 0;
   }
 }

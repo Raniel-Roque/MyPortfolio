@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import Icon from './Icon';
 
 type Props = {
   email: string;
@@ -32,6 +33,7 @@ export default function CopyEmail({ email, addressId }: Props) {
         {status === 'copied' && 'Email copied'}
       </p>
       <button type="button" onClick={copy} className="button button-solid">
+        <Icon name={status === 'copied' ? 'check' : 'copy'} />
         {status === 'copied' ? 'Email copied' : 'Copy email'}
       </button>
     </>

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import type { Project } from '../data/projects';
+import Icon from './Icon';
 
 const fit = (project: Project) =>
   project.coverFit === 'contain' ? 'bg-[#4b4673] object-contain' : 'object-cover';
@@ -26,11 +27,15 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
               <Link
                 href={`/projects/${project.slug}`}
                 onFocus={() => setAt(i)}
-                className={`type-page block transition-colors after:absolute after:inset-0 lg:py-7 ${
+                className={`type-page flex items-center justify-between gap-5 transition-colors after:absolute after:inset-0 lg:py-7 ${
                   i === at ? 'lg:text-accent' : 'lg:text-mute'
                 }`}
               >
                 {project.title}
+                <Icon
+                  name="right"
+                  className={`h-[0.65em] w-[0.65em] transition-[transform,opacity] duration-300 ${i === at ? '' : 'lg:-translate-x-3 lg:opacity-0'}`}
+                />
               </Link>
               <p className="mt-2 max-w-[48ch] text-lg leading-relaxed text-mute lg:hidden">{project.short}</p>
               <p className="mt-3 text-mute lg:hidden">

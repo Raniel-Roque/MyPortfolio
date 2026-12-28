@@ -4,6 +4,7 @@ import { Fragment, type CSSProperties } from 'react';
 import Certificates from './components/Certificates';
 import CopyEmail from './components/CopyEmail';
 import GlassCard from './components/GlassCard';
+import Icon from './components/Icon';
 import PixelEdge from './components/PixelEdge';
 import PixelStage from './components/PixelStage';
 import ProjectIndex from './components/ProjectIndex';
@@ -65,7 +66,7 @@ export default function Home() {
     <>
       <PixelStage
         apps={opening}
-        title={<Typed as="h1" className="type-hero" text="Hi, I’m Raniel Roque" />}
+        title={<Typed as="h1" className="type-hero" icon="terminal" text="Hi, I’m Raniel Roque" />}
       >
         <p className="max-w-[42ch] text-lg leading-relaxed text-mute">
           I’m an IT and full-stack developer in Tarlac, Philippines. I built and deployed three web apps for Brookside Group of Companies with Laravel, and I also work with React and Next.js.
@@ -73,21 +74,23 @@ export default function Home() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/#projects" className="button button-main">
             View projects
+            <Icon name="down" />
           </Link>
-          <a href={RESUME} download className="button button-quiet">
-            Download resume
+          <a href={RESUME} download aria-label="Download resume" className="button button-quiet">
+            <Icon name="download" />
+            Resume
           </a>
         </div>
       </PixelStage>
 
       <div id="projects">
         <section className="wrap pt-20 md:pt-28">
-          <Typed className="type-section mb-12 max-w-[24ch] lg:mb-16" text="Three apps deployed at Brookside Group of Companies" />
+          <Typed className="type-section mb-12 max-w-[24ch] lg:mb-16" icon="window" text="Three apps deployed at Brookside Group of Companies" />
           <Showcase items={showcase} />
         </section>
 
         <section className="wrap pt-28 md:pt-36">
-          <Typed className="type-section mb-10 md:mb-14" text="Other projects" />
+          <Typed className="type-section mb-10 md:mb-14" icon="folder" text="Other projects" />
           <ProjectIndex projects={others} />
         </section>
       </div>
@@ -95,7 +98,7 @@ export default function Home() {
       <section id="experience" className="wrap pt-28 md:pt-44">
         <GlassCard className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[4fr_8fr] lg:gap-14 lg:p-14">
           <div>
-            <Typed className="type-section" text="Work experience" />
+            <Typed className="type-section" icon="briefcase" text="Work experience" />
             <p className="mt-6 text-lg font-semibold">Brookside Group of Companies</p>
             <p className="mt-1 text-mute">IT / Web Developer, internship (OJT)</p>
             <p className="text-mute">Nov 2025 – Feb 2026</p>
@@ -118,7 +121,7 @@ export default function Home() {
       </section>
 
       <section id="skills" className="wrap pt-28 md:pt-44">
-        <Typed className="type-section" text="Technical skills" />
+        <Typed className="type-section" icon="chip" text="Technical skills" />
         <p className="mt-4 text-lg text-mute">Choose an underlined skill to see where I used it.</p>
         <SkillExplorer />
       </section>
@@ -135,7 +138,7 @@ export default function Home() {
           />
         </div>
         <div>
-          <Typed className="type-section max-w-[20ch]" text="Cum Laude and Programmer of the Year" />
+          <Typed className="type-section max-w-[20ch]" icon="trophy" text="Cum Laude and Programmer of the Year" />
           <h3 className="mt-10 type-label">Bachelor of Science in Information Technology</h3>
           <p className="mt-2 text-mute">Dominican College of Tarlac, Inc., 2026</p>
           <p className="mt-4 max-w-[52ch] text-lg leading-relaxed">
@@ -148,7 +151,7 @@ export default function Home() {
       </section>
 
       <section className="wrap pt-28 md:pt-44">
-        <Typed className="type-section mb-10" text="Certificates" />
+        <Typed className="type-section mb-10" icon="medal" text="Certificates" />
         <Certificates />
       </section>
 
@@ -158,7 +161,7 @@ export default function Home() {
       <section id="contact" className="on-crimson">
         <div className="wrap pb-16 pt-10 md:pb-24 md:pt-14 lg:grid lg:grid-cols-[8fr_4fr] lg:items-end lg:gap-14">
           <div>
-            <Typed className="type-hero" text="Contact me" />
+            <Typed className="type-hero" icon="envelope" text="Contact me" />
             <p className="mt-4 max-w-[46ch] text-lg leading-relaxed">
               Hiring a developer, or need something built? Send me an email.
             </p>
@@ -171,23 +174,32 @@ export default function Home() {
             </a>
             <div className="mt-6 flex flex-wrap gap-3">
               <CopyEmail email={EMAIL} addressId="email" />
-              <a href={RESUME} download className="button button-solid">
-                Download resume
+              <a href={RESUME} download aria-label="Download resume" className="button button-solid">
+                <Icon name="download" />
+                Resume
               </a>
               <a href="https://www.linkedin.com/in/raniel-christian-roque-1179523ba/" target="_blank" rel="noreferrer" className="button button-solid">
+                <Icon name="linkedin" />
                 LinkedIn
+                <Icon name="external" className="h-4 w-4 opacity-70" />
               </a>
               <a href="https://github.com/Raniel-Roque" target="_blank" rel="noreferrer" className="button button-solid">
+                <Icon name="github" />
                 GitHub
+                <Icon name="external" className="h-4 w-4 opacity-70" />
               </a>
             </div>
           </div>
           <p className="mt-8 text-lg lg:mt-0 lg:text-right">
-            <a href="tel:+639983790133" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+            <a href="tel:+639983790133" className="inline-flex min-h-11 items-center gap-2.5 underline-offset-4 hover:underline">
+              <Icon name="phone" />
               (+63) 998-379-0133
             </a>
             <br />
-            Tarlac, Philippines
+            <span className="inline-flex items-center gap-2.5">
+              <Icon name="pin" />
+              Tarlac, Philippines
+            </span>
           </p>
         </div>
       </section>

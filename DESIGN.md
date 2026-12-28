@@ -88,6 +88,12 @@ Main headings on the home page, and the title of each project page, type themsel
 
 The grid is the one big movement. Everything else is a short fade or a colour change, except the viewer: a picture grows out of its place on the page and returns there. The changing apps can be paused, stop when a visitor picks one, and wait while the pointer or keyboard focus is on them. With reduced motion, the grid is still and apps switch at once.
 
+## Icons
+
+- `PixelIcon.tsx`: 9 by 9 pictures before the main home page headings, passed as `icon` to `Typed`. One idea each, with a little accent colour. Not for project titles or small headings.
+- `Icon.tsx`: thin line icons beside labels in buttons and links. Arrows follow the direction of travel: down the page, right to a project, left to go back, up and right to another site.
+- An icon never replaces a label, except in `.square-button`.
+
 ## Picture viewer
 
 `Viewer.tsx` shows every picture in one frame: 16:9 from 640px up, full width and height on phones. Pictures are never cropped; grid squares fill the space around them. Zoom is always 2x (2.5x on phones). Do not size the viewer to the picture.

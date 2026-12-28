@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { prefersStill } from '../lib/pixels';
+import PixelIcon, { type PixelIconName } from './PixelIcon';
 
 // Kept until the page reloads, so a heading does not type again after a visit to a project.
 const played = new Set<string>();
@@ -10,11 +11,13 @@ const PACE = 32; // Longest time per letter, in ms.
 const LIMIT = 880; // Longest time for a whole heading.
 const REST = 530; // How long the cursor stays after the last letter.
 
+type Props = { text: string; as?: 'h1' | 'h2'; icon?: PixelIconName; className?: string };
+
 /**
  * A heading that types itself the first time it is seen, then stays as plain text.
  * The untyped part keeps its space, so nothing around it moves.
  */
-export default function Typed({ text, as: Tag = 'h2', className }: { text: string; as?: 'h1' | 'h2'; className?: string }) {
+export default function Typed({ text, as: Tag = 'h2', icon, className }: Props) {
   const ref = useRef<HTMLHeadingElement>(null);
   const [count, setCount] = useState<number | 'waiting' | 'done'>(() => (played.has(text) ? 'done' : 'waiting'));
 
@@ -53,6 +56,7 @@ export default function Typed({ text, as: Tag = 'h2', className }: { text: strin
 
   return (
     <Tag ref={ref} className={className} aria-label={count === 'done' ? undefined : text}>
+      {icon && <PixelIcon name={icon} className={count === 'waiting' ? 'typed-wait' : typeof count === 'number' ? 'arriving' : ''} />}
       {count === 'done' && text}
       {count === 'waiting' && <span className="typed-wait">{text}</span>}
       {typeof count === 'number' && (

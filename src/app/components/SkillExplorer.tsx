@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { projects } from '../data/projects';
 import { skills } from '../data/skills';
 import GlassCard from './GlassCard';
+import Icon from './Icon';
 
 const usedIn = (skill: string) => projects.filter((p) => p.tech.includes(skill));
 const isUsed = (skill: string) => usedIn(skill).length > 0;
@@ -21,7 +22,7 @@ function Results({ skill }: { skill: string }) {
             <li key={project.slug} className="rise" style={{ animationDelay: `${i * 60}ms` }}>
               <Link
                 href={`/projects/${project.slug}`}
-                className="-mx-2 flex items-center gap-4 rounded-control p-2 font-medium transition-colors hover:bg-line/50 hover:text-accent"
+                className="group -mx-2 flex items-center gap-4 rounded-control p-2 font-medium transition-colors hover:bg-line/50 hover:text-accent"
               >
                 <Image
                   src={cover.src}
@@ -32,6 +33,7 @@ function Results({ skill }: { skill: string }) {
                   className={`h-14 w-24 shrink-0 ${project.coverFit === 'contain' ? 'bg-[#4b4673] object-contain' : 'object-cover object-left-top'}`}
                 />
                 <span className="min-w-0 break-words">{project.title}</span>
+                <Icon name="right" className="ml-auto h-[18px] w-[18px] transition-transform group-hover:translate-x-1" />
               </Link>
             </li>
           );
