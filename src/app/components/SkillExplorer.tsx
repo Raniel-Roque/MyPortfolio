@@ -5,13 +5,14 @@ import Link from 'next/link';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { projects } from '../data/projects';
 import { skills } from '../data/skills';
+import GlassCard from './GlassCard';
 
 const usedIn = (skill: string) => projects.filter((p) => p.tech.includes(skill));
 const isUsed = (skill: string) => usedIn(skill).length > 0;
 
 function Results({ skill }: { skill: string }) {
   return (
-    <div className="card p-5 sm:p-7">
+    <GlassCard className="p-5 sm:p-7">
       <h3 className="text-xl">Built with {skill}</h3>
       <ul key={skill} className="mt-4 space-y-1">
         {usedIn(skill).map((project, i) => {
@@ -36,7 +37,7 @@ function Results({ skill }: { skill: string }) {
           );
         })}
       </ul>
-    </div>
+    </GlassCard>
   );
 }
 
@@ -85,7 +86,7 @@ export default function SkillExplorer() {
               <dd className="mt-1 leading-relaxed text-mute">Also: {items.filter((item) => !isUsed(item)).join(', ')}</dd>
             )}
             {items.includes(skill) && (
-              <dd className="mt-3 lg:hidden">
+              <dd className="mb-10 mt-8 lg:hidden">
                 <Results skill={skill} />
               </dd>
             )}

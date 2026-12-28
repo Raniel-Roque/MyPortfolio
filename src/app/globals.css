@@ -15,6 +15,9 @@
   --accent: 180 28 62;
   --crimson: 212 40 77;
   --cell: 225 228 236;
+  --glass: 252 252 254 / 0.66;
+  --glass-edge: 255 255 255 / 0.9;
+  --glass-shine: 255 255 255 / 1;
   color-scheme: light;
 }
 
@@ -26,6 +29,9 @@
   --line: 54 58 67;
   --accent: 255 107 133;
   --cell: 32 35 40;
+  --glass: 32 35 41 / 0.62;
+  --glass-edge: 255 255 255 / 0.14;
+  --glass-shine: 255 255 255 / 0.12;
   color-scheme: dark;
 }
 
@@ -111,8 +117,33 @@
     @apply font-semibold underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent;
   }
 
-  .card {
-    @apply border border-line bg-panel;
+  /* Frosted glass. It needs something behind it to blur: the pixel squares, or the page scrolling past. */
+  .glass {
+    background: rgb(var(--glass));
+    backdrop-filter: blur(18px) saturate(1.5);
+  }
+
+  /* Bars float over anything, white screenshots included, so they let less through. */
+  .glass-top {
+    background: rgb(var(--page) / 0.87);
+  }
+
+  .glass-menu {
+    background: rgb(var(--panel) / 0.88);
+  }
+
+  .glass-box {
+    border: 1px solid rgb(var(--glass-edge));
+    box-shadow:
+      inset 0 1px 0 rgb(var(--glass-shine)),
+      0 24px 48px -28px rgb(0 0 0 / 0.5);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass {
+      background: rgb(var(--panel));
+      backdrop-filter: none;
+    }
   }
 
   .shot {
@@ -352,6 +383,16 @@ dialog[data-flying] .viewer-scroll {
   from {
     opacity: 0.65;
   }
+}
+
+/* The theme button: squares only the sun or only the moon uses. */
+.theme-icon rect {
+  transition: opacity 0.12s linear;
+}
+
+.dark .theme-icon .moon,
+:root:not(.dark) .theme-icon .sun {
+  opacity: 0;
 }
 
 /* The new theme comes down in square steps. */

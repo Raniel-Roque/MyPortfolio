@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import Certificates from './components/Certificates';
 import CopyEmail from './components/CopyEmail';
+import GlassCard from './components/GlassCard';
 import PixelEdge from './components/PixelEdge';
 import PixelStage from './components/PixelStage';
 import ProjectIndex from './components/ProjectIndex';
@@ -91,7 +92,7 @@ export default function Home() {
       </div>
 
       <section id="experience" className="wrap pt-28 md:pt-44">
-        <div className="card grid gap-10 p-6 sm:p-10 lg:grid-cols-[4fr_8fr] lg:gap-14 lg:p-14">
+        <GlassCard className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[4fr_8fr] lg:gap-14 lg:p-14">
           <div>
             <h2 className="text-3xl leading-tight md:text-4xl">Work experience</h2>
             <p className="mt-6 text-lg font-semibold">Brookside Group of Companies</p>
@@ -110,7 +111,7 @@ export default function Home() {
               I built them with the TALL Stack (Tailwind CSS, Alpine.js, Laravel and Livewire). My work covered the frontend interfaces, server-side logic and database-backed features for guards, users and permits across 5+ farm locations.
             </p>
           </div>
-        </div>
+        </GlassCard>
       </section>
 
       <section id="skills" className="wrap pt-28 md:pt-44">

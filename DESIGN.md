@@ -50,7 +50,11 @@ One family, Instrument Sans, stored in `src/app/fonts/`. Headings are weight 700
 
 ## Shape
 
-Square corners everywhere. Thin lines separate; there are no shadows except under the phone menu.
+Square corners everywhere. Thin lines separate; only glass has a shadow.
+
+## Glass
+
+Text boxes are frosted glass (`GlassCard.tsx`, `.glass`). Crimson squares sit behind two corners, sharp outside the box and blurred through it. Do not put glass on a flat background, because nothing shows through. The header and phone menu are glass too, but less see-through, so labels stay readable over white screenshots.
 
 ## The grid
 
@@ -58,7 +62,7 @@ Square corners everywhere. Thin lines separate; there are no shadows except unde
 - To change apps, the squares turn crimson and rebuild the next screenshot from left to right in 1.7 seconds.
 - Squares behind text marked `data-quiet` stay plain, so the words are easy to read.
 - `PixelEdge.tsx` leads into the crimson contact band. 
-- `lib/usePixelSwap.ts` uses the same squares to change one picture into the next, in Certificates and in the picture viewer. Use the grid only for these: the start, the end, and changing a picture.
+- `lib/usePixelSwap.ts` uses the same squares to change one picture into the next, in Certificates and in the picture viewer. Use the grid only for these: the start, the end, changing a picture, and the corners behind glass.
 
 ## Motion
 
@@ -73,3 +77,4 @@ The grid is the one big movement. Everything else is a short fade or a colour ch
 - `.button-main` (crimson), `.button-quiet` (outline), `.button-solid` (charcoal, on the contact band).
 - `.choice` for picking one of several. `.square-button` for icons. `.menu-link` for the main menu.
 - Every control is at least 44px high.
+- The theme button is a pixel sun or moon (`ThemeIcon.tsx`) with no box. It shows the theme you would switch to.
