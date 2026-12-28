@@ -3,10 +3,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import type { Project } from '../data/projects';
+import type { Project, Shot } from '../data/projects';
+import ExpandMark from './ExpandMark';
 import Viewer from './Viewer';
 
-type Item = { project: Project; screens: { shot: number; label: string }[] };
+type Item = { project: Project; name: string; result: string; screens: { shot: number; label: string }[] };
+
+/** The frame shows the top part of a shot. A phone shot keeps space at its sides. Enlarging shows all of it. */
+function fit({ w, h }: Shot) {
+  if (w / h < 0.6) return 'object-cover object-top px-[25%]';
+  return 'object-cover object-top';
+}
 
 function Screens({
   items,
@@ -30,7 +37,7 @@ function Screens({
         type="button"
         onClick={onOpen}
         aria-label={`Enlarge: ${current.project.title}, ${shot.caption}`}
-        className="shot relative block aspect-[2.07] w-full cursor-zoom-in shadow-[0_30px_70px_-30px_rgb(5_8_20/0.7)]"
+        className="shot relative block aspect-[2.22] w-full cursor-zoom-in"
       >
         {items.flatMap(({ project, screens }) =>
           screens.map((screen, i) => {
@@ -39,16 +46,18 @@ function Screens({
             return (
               <Image
                 key={s.src}
+                data-shot={s.src}
                 src={s.src}
                 alt={on ? `${project.title}: ${s.caption}` : ''}
                 aria-hidden={!on}
                 fill
                 sizes="(min-width: 1024px) 760px, 100vw"
-                className={`screen object-contain ${on ? 'screen-on' : ''}`}
+                className={`screen ${fit(s)} ${on ? 'screen-on' : ''}`}
               />
             );
           }),
         )}
+        <ExpandMark />
       </button>
       <div role="group" aria-label={`Screens in ${current.project.title}`} className="choices mt-5">
         {current.screens.map((screen, i) => (
@@ -81,6 +90,7 @@ export default function Showcase({ items }: { items: Item[] }) {
   }, []);
 
   const choose = (item: Item, screen: number) => setChosen((c) => ({ ...c, [item.project.slug]: screen }));
+  const goTo = (i: number) => list.current?.children[i]?.scrollIntoView({ block: 'center' });
   const enlarge = (item: Item) => setOpen({ item, index: chosen[item.project.slug] ?? 0 });
 
   return (
@@ -89,10 +99,12 @@ export default function Showcase({ items }: { items: Item[] }) {
         {items.map((item, i) => (
           <article
             key={item.project.slug}
-            className={`transition-opacity duration-500 lg:flex lg:min-h-[78vh] lg:flex-col lg:justify-center ${i === at ? '' : 'lg:opacity-60'}`}
+            className={`transition-opacity duration-500 lg:flex lg:min-h-[78vh] lg:flex-col lg:justify-center ${i === at ? '' : 'lg:opacity-75'}`}
           >
             <h3 className="text-2xl leading-tight md:text-3xl">{item.project.title}</h3>
+            <p className="mt-2 text-mute">{item.project.date}</p>
             <p className="mt-4 max-w-[44ch] text-lg leading-relaxed">{item.project.short}</p>
+            <p className="mt-3 max-w-[44ch] text-lg font-semibold leading-relaxed">{item.result}</p>
             <Link
               href={`/projects/${item.project.slug}`}
               aria-label={`View project: ${item.project.title}`}
@@ -107,7 +119,20 @@ export default function Showcase({ items }: { items: Item[] }) {
         ))}
       </div>
       <div className="hidden lg:block">
-        <div className="sticky top-[max(6.5rem,calc(50vh-15rem))] pb-10">
+        <div className="sticky top-[max(6.5rem,calc(50vh-17rem))] pb-10">
+          <div role="group" aria-label="Choose an app" className="mb-3 flex gap-6">
+            {items.map((item, i) => (
+              <button
+                key={item.project.slug}
+                type="button"
+                aria-pressed={i === at}
+                onClick={() => goTo(i)}
+                className={`min-h-11 font-semibold transition-colors ${i === at ? 'skill text-accent' : 'text-mute hover:text-ink'}`}
+              >
+                {item.name}
+              </button>
+            ))}
+          </div>
           <Screens items={items} current={items[at]} chosen={chosen} onChoose={(s) => choose(items[at], s)} onOpen={() => enlarge(items[at])} />
         </div>
       </div>

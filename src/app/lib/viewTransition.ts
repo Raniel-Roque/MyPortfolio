@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 let latest: ViewTransition | null = null;
 
 /** Runs a DOM update inside a view transition, or plainly where motion is reduced or unsupported. */
-export function withViewTransition(kind: 'theme' | 'filter', update: () => void) {
+export function withViewTransition(kind: 'theme', update: () => void) {
   const root = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || !document.startViewTransition) {

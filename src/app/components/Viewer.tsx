@@ -1,8 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import type { Shot } from '../data/projects';
+import { atRest, findOnPage, placeOver } from '../lib/flight';
+import { prefersStill } from '../lib/pixels';
+import { usePixelSwap } from '../lib/usePixelSwap';
 
 type Props = {
   shots: Shot[];
@@ -10,68 +13,295 @@ type Props = {
   onChange: (index: number | null) => void;
 };
 
-/** Full-size image viewer. The native dialog handles Escape, focus trapping and focus return. */
+const OPEN = 480;
+const CLOSE = 340;
+const curve = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+/**
+ * Every picture opens in the same frame, whatever its size or shape. It grows out of the picture on the page and goes
+ * back there on close. The native dialog handles focus trapping and focus return.
+ */
 export default function Viewer({ shots, index, onChange }: Props) {
-  const ref = useRef<HTMLDialogElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  const closing = useRef(0);
+  const away = useRef<HTMLImageElement | null>(null);
+  const press = useRef<{ x: number; y: number; left: number; top: number; moved: boolean } | null>(null);
+  const [zoom, setZoom] = useState<{ w: number; h: number } | null>(null);
   const open = index !== null;
-
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-    document.documentElement.style.overflow = open ? 'hidden' : '';
-    return () => {
-      document.documentElement.style.overflow = '';
-    };
-  }, [open]);
-
   const shot = index === null ? null : shots[index];
-  const move = (step: number) => {
-    if (index !== null) onChange((index + step + shots.length) % shots.length);
+
+  usePixelSwap(frame, canvas, index, { axis: 'x', time: 800 });
+
+  /** Hides the page's copy while the picture travels, so there are never two. */
+  const lift = (img: HTMLImageElement | null) => {
+    if (away.current) away.current.style.visibility = '';
+    if (img) img.style.visibility = 'hidden';
+    away.current = img;
   };
 
-  const control =
-    'flex min-h-11 items-center rounded-full px-4 font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline-white';
+  /** Fades everything but the picture. */
+  const fade = (to: 0 | 1, duration: number) => {
+    const box = dialog.current;
+    if (!box) return;
+    const solid = 'rgb(21 23 27)';
+    const clear = 'rgb(21 23 27 / 0)';
+    const options: KeyframeAnimationOptions = { duration, easing: 'ease-out', fill: to ? 'none' : 'forwards' };
+    box.animate({ backgroundColor: to ? [clear, solid] : [solid, clear] }, options);
+    box.querySelectorAll('[data-chrome]').forEach((el) => el.animate({ opacity: to ? [0, 1] : [1, 0] }, options));
+  };
+
+  useLayoutEffect(() => {
+    const box = dialog.current;
+    if (!box || !open) return;
+    const root = document.documentElement;
+    // Keeps the page from shifting when its scrollbar goes away.
+    root.style.paddingRight = `${window.innerWidth - root.clientWidth}px`;
+    root.style.overflow = 'hidden';
+    const source = shot && findOnPage(shot.src);
+    if (!box.open) box.showModal();
+
+    const picture = stage.current;
+    if (picture && shot && !prefersStill()) {
+      fade(1, 300);
+      if (source) {
+        // The page's copy fills in until the larger file has loaded.
+        picture.style.background = `url(${JSON.stringify(source.currentSrc)}) center / contain no-repeat`;
+        box.dataset.flying = '';
+        const flight = picture.animate([placeOver(source, picture, shot), atRest(picture, shot)], { duration: OPEN, easing: curve });
+        lift(source);
+        const land = () => {
+          if (closing.current) return;
+          delete box.dataset.flying;
+          lift(null);
+        };
+        flight.finished.then(land, land);
+      } else picture.animate({ opacity: [0, 1] }, { duration: 300 });
+    }
+    return () => {
+      root.style.overflow = '';
+      root.style.paddingRight = '';
+    };
+    // Runs when the viewer opens, not when the picture changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  useEffect(() => {
+    const reset = () => setZoom(null);
+    window.addEventListener('resize', reset);
+    return () => window.removeEventListener('resize', reset);
+  }, []);
+
+  // Keep the current thumbnail in view.
+  useEffect(() => {
+    const row = strip.current;
+    const thumb = index === null ? null : (row?.children[index] as HTMLElement | undefined);
+    if (row && thumb) row.scrollTo({ left: thumb.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2, behavior: prefersStill() ? 'instant' : 'smooth' });
+  }, [index]);
+
+  const go = (to: number) => {
+    if (closing.current || to === index) return;
+    if (stage.current) stage.current.style.background = '';
+    setZoom(null);
+    onChange(to);
+  };
+  const move = (step: number) => {
+    if (index !== null) go((index + step + shots.length) % shots.length);
+  };
+
+  // The browser's close event can arrive late, even after the viewer has opened again, so closing never waits for it.
+  const finish = () => {
+    const box = dialog.current;
+    window.clearTimeout(closing.current);
+    closing.current = 0;
+    lift(null);
+    if (box?.open) box.close();
+    box?.getAnimations().forEach((a) => a.cancel());
+    delete box?.dataset.flying;
+    setZoom(null);
+    onChange(null);
+  };
+
+  const close = () => {
+    const box = dialog.current;
+    const picture = stage.current;
+    if (!box || !picture || !shot || closing.current) return;
+    if (prefersStill()) return finish();
+    const target = zoom ? undefined : findOnPage(shot.src);
+    fade(0, CLOSE);
+    if (target) {
+      box.dataset.flying = '';
+      picture.animate([atRest(picture, shot), placeOver(target, picture, shot)], { duration: CLOSE, easing: 'cubic-bezier(0.5, 0, 0.1, 1)', fill: 'forwards' });
+      lift(target);
+    } else picture.animate({ opacity: [1, 0] }, { duration: CLOSE * 0.7, fill: 'forwards' });
+    closing.current = window.setTimeout(finish, CLOSE);
+  };
+
+  /** Zooms towards a point in the frame, or its middle. */
+  const toggleZoom = (at?: { x: number; y: number }) => {
+    const view = scroller.current;
+    if (!view || !shot || closing.current || canvas.current?.dataset.on !== undefined) return;
+    if (zoom) return setZoom(null);
+    const { clientWidth: W, clientHeight: H } = view;
+    const times = window.innerWidth < 640 ? 2.5 : 2;
+    const fit = Math.min(W / shot.w, H / shot.h) * times;
+    point.current = { x: (at?.x ?? W / 2) - W / 2, y: (at?.y ?? H / 2) - H / 2, times };
+    setZoom({ w: Math.max(W, shot.w * fit), h: Math.max(H, shot.h * fit) });
+  };
+  const point = useRef({ x: 0, y: 0, times: 2 });
+  const zoomed = useRef<{ x: number; y: number } | null>(null);
+
+  // The picture has its new size here. Scroll to the chosen point, then animate from where the picture was.
+  useLayoutEffect(() => {
+    const view = scroller.current;
+    const picture = stage.current;
+    if (!view || !picture) return;
+    const { x, y, times } = point.current;
+    const { clientWidth: W, clientHeight: H } = view;
+    const animate = (dx: number, dy: number, scale: number) => {
+      if (!prefersStill()) picture.animate({ transform: [`translate(${dx}px, ${dy}px) scale(${scale})`, 'none'] }, { duration: 420, easing: curve });
+    };
+    if (zoom) {
+      view.scrollTo({ left: zoom.w / 2 + x * times - x - W / 2, top: zoom.h / 2 + y * times - y - H / 2, behavior: 'instant' });
+      animate(W / 2 + view.scrollLeft - zoom.w / 2, H / 2 + view.scrollTop - zoom.h / 2, 1 / times);
+      const track = () => (zoomed.current = { x: zoom.w / 2 - view.scrollLeft - W / 2, y: zoom.h / 2 - view.scrollTop - H / 2 });
+      track();
+      view.addEventListener('scroll', track);
+      return () => view.removeEventListener('scroll', track);
+    }
+    if (zoomed.current && canvas.current?.dataset.on === undefined) animate(zoomed.current.x, zoomed.current.y, times);
+    zoomed.current = null;
+  }, [zoom]);
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    const x = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    const y = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+    if (!x && !y) return;
+    if (zoom) {
+      e.preventDefault();
+      scroller.current?.scrollBy({ left: x * 120, top: y * 120, behavior: prefersStill() ? 'instant' : 'smooth' });
+    } else if (x && shots.length > 1) move(x);
+  };
+
+  // A mouse drags a zoomed picture. A finger swipes between pictures, or scrolls a zoomed one natively.
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    const view = e.currentTarget;
+    press.current = { x: e.clientX, y: e.clientY, left: view.scrollLeft, top: view.scrollTop, moved: false };
+    if (zoom && e.pointerType === 'mouse') view.setPointerCapture(e.pointerId);
+  };
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const p = press.current;
+    if (!p || !e.buttons) return;
+    if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 5) p.moved = true;
+    if (zoom && e.pointerType === 'mouse') {
+      e.currentTarget.scrollTo({ left: p.left + p.x - e.clientX, top: p.top + p.y - e.clientY, behavior: 'instant' });
+    }
+  };
+  const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    const p = press.current;
+    if (!p || zoom || e.pointerType === 'mouse' || shots.length < 2) return;
+    const dx = e.clientX - p.x;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(e.clientY - p.y)) move(dx < 0 ? 1 : -1);
+  };
+  const onPictureClick = (e: MouseEvent<HTMLDivElement>) => {
+    if (press.current?.moved) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    toggleZoom({ x: e.clientX - r.left, y: e.clientY - r.top });
+  };
 
   return (
     <dialog
-      ref={ref}
-      className="viewer"
+      ref={dialog}
+      className="viewer dark"
       aria-label="Image viewer"
-      onClose={() => onChange(null)}
-      onKeyDown={(e) => {
-        if (e.key === 'ArrowRight') move(1);
-        if (e.key === 'ArrowLeft') move(-1);
+      onClose={(e) => index !== null && !e.currentTarget.open && finish()}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
       }}
+      onKeyDown={onKeyDown}
     >
-      {shot && (
-        <div className="flex h-full flex-col">
-          <div className="flex items-center justify-between gap-4 px-3 py-3 sm:px-6">
-            <p className="px-1" aria-live="polite">{shot.caption}</p>
-            <button type="button" className={control} onClick={() => onChange(null)}>
-              Close
+      {shot && index !== null && (
+        <div className="flex h-full flex-col gap-3 p-4 sm:gap-4 sm:px-8 sm:py-5">
+          <div data-chrome className="flex min-h-[3.25rem] items-center gap-2">
+            <p className="min-w-0 flex-1 pr-2 font-semibold leading-snug sm:text-lg" aria-live="polite">
+              {shot.caption}
+              {shots.length > 1 && <span className="ml-3 whitespace-nowrap text-base font-normal tabular-nums text-mute">{`${index + 1} of ${shots.length}`}</span>}
+            </p>
+            <button type="button" className="square-button" aria-label={zoom ? 'Zoom out' : 'Zoom in'} onClick={() => toggleZoom()}>
+              <Icon d={zoom ? 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M20 20l-4.9-4.9M8 10.5h5' : 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M20 20l-4.9-4.9M8 10.5h5M10.5 8v5'} />
+            </button>
+            <button type="button" className="square-button" aria-label="Close" onClick={close}>
+              <Icon d="M6 6l12 12M18 6L6 18" />
             </button>
           </div>
-          <div className="flex min-h-0 flex-1 items-center justify-center px-4" onClick={() => onChange(null)}>
-            <Image
-              key={shot.src}
-              src={shot.src}
-              alt={shot.caption}
-              width={shot.w}
-              height={shot.h}
-              sizes="100vw"
-              className="swap max-h-full w-auto object-contain"
-              onClick={(e) => e.stopPropagation()}
-            />
+          <div className="viewer-space" onClick={(e) => e.target === e.currentTarget && close()}>
+            <div ref={frame} className="viewer-frame">
+              <div data-chrome className="pixel-paper absolute inset-0" />
+              <div
+                ref={scroller}
+                className={`viewer-scroll ${zoom ? 'cursor-zoom-out overflow-auto' : 'cursor-zoom-in overflow-hidden'}`}
+                onPointerDown={onPointerDown}
+                onPointerMove={onPointerMove}
+                onPointerUp={onPointerUp}
+                onClick={onPictureClick}
+              >
+                <div ref={stage} className="relative h-full w-full" style={zoom ? { width: zoom.w, height: zoom.h } : undefined}>
+                  {shots.map((s, i) => (
+                    <Image
+                      key={s.src}
+                      data-picture
+                      src={s.src}
+                      alt={i === index ? s.caption : ''}
+                      aria-hidden={i !== index}
+                      fill
+                      draggable={false}
+                      loading="eager"
+                      sizes={zoom && i === index ? '(max-width: 639px) 250vw, 2400px' : '(min-width: 1280px) 1200px, 100vw'}
+                      className={`select-none object-contain ${i === index ? '' : 'opacity-0'}`}
+                    />
+                  ))}
+                </div>
+              </div>
+              <canvas ref={canvas} data-chrome aria-hidden="true" className="pixel-cover" />
+            </div>
           </div>
           {shots.length > 1 && (
-            <div className="flex items-center justify-center gap-2 py-3">
-              <button type="button" className={control} onClick={() => move(-1)}>
-                Previous
+            <div data-chrome className="viewer-strip flex items-center justify-center gap-3">
+              <button type="button" className="square-button" aria-label="Previous picture" onClick={() => move(-1)}>
+                <Icon d="M15 5l-7 7 7 7" />
               </button>
-              <button type="button" className={control} onClick={() => move(1)}>
-                Next
+              <div ref={strip} className="relative flex min-w-0 gap-2 overflow-x-auto p-1.5 [scrollbar-width:none]">
+                {shots.map((s, i) => (
+                  <button
+                    key={s.src}
+                    type="button"
+                    aria-label={`Show ${s.caption}`}
+                    aria-current={i === index || undefined}
+                    onClick={() => go(i)}
+                    className={`relative h-12 w-16 shrink-0 overflow-hidden bg-panel outline outline-2 transition-[opacity,outline-color] focus-visible:outline-white ${
+                      i === index ? 'outline-crimson' : 'opacity-60 outline-transparent hover:opacity-100'
+                    }`}
+                  >
+                    <Image src={s.src} alt="" fill sizes="64px" className="object-cover object-top" />
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="square-button" aria-label="Next picture" onClick={() => move(1)}>
+                <Icon d="M9 5l7 7-7 7" />
               </button>
             </div>
           )}

@@ -1,0 +1,75 @@
+---
+name: Raniel Roque portfolio
+description: Charcoal, one crimson, square corners, and a grid of small squares that builds the real apps.
+colors:
+  page-dark: "#15171b"
+  panel-dark: "#202329"
+  ink-dark: "#e7e9ee"
+  mute-dark: "#a9adb6"
+  line-dark: "#363a43"
+  accent-dark: "#ff6b85"
+  cell-dark: "#202328"
+  page-light: "#eef0f5"
+  panel-light: "#fcfcfe"
+  ink-light: "#181a1f"
+  mute-light: "#525661"
+  line-light: "#ccd0da"
+  accent-light: "#b41c3e"
+  cell-light: "#e1e4ec"
+  crimson: "#d4284d"
+typography:
+  display:
+    fontFamily: Instrument Sans
+    fontWeight: 700
+    fontSize: clamp(2.9rem, 7.6vw, 6rem)
+    letterSpacing: -0.035em
+  body:
+    fontFamily: Instrument Sans
+    fontWeight: 400
+    fontSize: 1.125rem
+    lineHeight: 1.625
+rounded:
+  all: 0
+---
+
+# Design
+
+The look was chosen by the owner from the style of miguelo.io. It borrows the language (charcoal, crimson, pixel grid), not that site's logo, layouts or wording.
+
+## Colour
+
+Tokens live in `src/app/globals.css`. Dark is the default; light is a switch.
+
+- **Crimson** fills areas under white text: the main button, the chosen option, the contact band. It is the same in both themes.
+- **Accent** is the same hue tuned for text, underlines and focus rings on the page.
+- Nothing else is coloured. The screenshots bring their own colours.
+
+## Type
+
+One family, Instrument Sans, stored in `src/app/fonts/`. Headings are weight 700 with tight spacing. To change the font, replace the file and its path in `src/app/layout.tsx`.
+
+## Shape
+
+Square corners everywhere. Thin lines separate; there are no shadows except under the phone menu.
+
+## The grid
+
+- `PixelStage.tsx` draws the opening. Squares are 24px apart (16px on phones) and start from the corner of the app screen, so both line up.
+- To change apps, the squares turn crimson and rebuild the next screenshot from left to right in 1.7 seconds.
+- Squares behind text marked `data-quiet` stay plain, so the words are easy to read.
+- `PixelEdge.tsx` leads into the crimson contact band. 
+- `lib/usePixelSwap.ts` uses the same squares to change one picture into the next, in Certificates and in the picture viewer. Use the grid only for these: the start, the end, and changing a picture.
+
+## Motion
+
+The grid is the one big movement. Everything else is a short fade or a colour change, except the viewer: a picture grows out of its place on the page and returns there. The changing apps can be paused, stop when a visitor picks one, and wait while the pointer or keyboard focus is on them. With reduced motion, the grid is still and apps switch at once.
+
+## Picture viewer
+
+`Viewer.tsx` shows every picture in one frame: 16:9 from 640px up, full width and height on phones. Pictures are never cropped; grid squares fill the space around them. Zoom is always 2x (2.5x on phones). Do not size the viewer to the picture.
+
+## Controls
+
+- `.button-main` (crimson), `.button-quiet` (outline), `.button-solid` (charcoal, on the contact band).
+- `.choice` for picking one of several. `.square-button` for icons. `.menu-link` for the main menu.
+- Every control is at least 44px high.

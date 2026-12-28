@@ -3,81 +3,68 @@
 @tailwind utilities;
 
 /*
-  One atmosphere for the whole site: the blue of the portrait's backdrop on the left,
-  the pink of the sash on the right. --dawn joins them and marks the main action or choice.
+  Charcoal, one crimson and square corners. The grid of small squares in the opening uses --cell.
+  --crimson fills areas under white text. --accent is the same hue, tuned for text and lines on the page.
 */
 :root {
-  --page: 249 250 253;
-  --panel: 255 255 255;
-  --ink: 21 25 41;
-  --mute: 82 89 112;
-  --line: 217 221 234;
-  --sky: 48 92 156;
-  --accent: 160 45 108;
-  --glow-sky: 150 190 245;
-  --glow-pink: 246 170 206;
-  --glow: 0.42;
-  --dawn: linear-gradient(105deg, #a9cbf6, #f5b3d1);
+  --page: 238 240 245;
+  --panel: 252 252 254;
+  --ink: 24 26 31;
+  --mute: 82 86 97;
+  --line: 204 208 218;
+  --accent: 180 28 62;
+  --crimson: 212 40 77;
+  --cell: 225 228 236;
   color-scheme: light;
 }
 
 .dark {
-  --page: 14 17 28;
-  --panel: 28 32 48;
-  --ink: 239 241 248;
-  --mute: 174 181 201;
-  --line: 55 61 84;
-  --sky: 168 203 246;
-  --accent: 245 176 209;
-  --glow-sky: 58 98 168;
-  --glow-pink: 160 58 108;
-  --glow: 0.4;
+  --page: 21 23 27;
+  --panel: 32 35 41;
+  --ink: 231 233 238;
+  --mute: 169 173 182;
+  --line: 54 58 67;
+  --accent: 255 107 133;
+  --cell: 32 35 40;
   color-scheme: dark;
 }
 
-/* The bright closing card keeps dark text in both themes. */
-.on-dawn {
-  --ink: 21 25 41;
-  --mute: 52 48 76;
-  --page: 255 255 255;
-  --line: 120 110 150;
-  --accent: 21 25 41;
-  background: var(--dawn);
-  color: rgb(var(--ink));
+/* The closing band is crimson in both themes. */
+.on-crimson {
+  --ink: 255 255 255;
+  --accent: 255 255 255;
+  background: rgb(var(--crimson));
+  color: #fff;
 }
 
 @layer base {
   html {
     scroll-padding-top: 6.5rem;
+    /* Below md the menu floats at the bottom. Focused links must stop above it. */
+    scroll-padding-bottom: 6rem;
     background: rgb(var(--page));
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-bottom: 1.5rem;
+    }
   }
 
   body {
     @apply font-sans text-ink antialiased;
-    /* The tilted deck cards may pass the edge of a small phone. */
-    overflow-x: clip;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background:
-      radial-gradient(60vw 75vh at 0% 12%, rgb(var(--glow-sky) / var(--glow)), transparent 72%),
-      radial-gradient(60vw 80vh at 100% 48%, rgb(var(--glow-pink) / var(--glow)), transparent 72%);
   }
 
   h1,
   h2,
   h3 {
-    font-weight: 600;
+    font-weight: 700;
     text-wrap: balance;
   }
 
   h1,
   h2 {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
   }
 
   p {
@@ -90,7 +77,8 @@
   }
 
   ::selection {
-    background: rgb(var(--glow-pink) / 0.5);
+    background: rgb(var(--crimson));
+    color: #fff;
   }
 }
 
@@ -104,21 +92,19 @@
   }
 
   .button {
-    @apply inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full px-6 text-base font-semibold transition active:scale-[0.97];
+    @apply inline-flex min-h-12 items-center justify-center whitespace-nowrap px-6 text-base font-semibold transition-colors;
   }
 
   .button-main {
-    background: var(--dawn);
-    color: #151929;
-    @apply hover:brightness-110;
+    @apply bg-crimson text-white hover:bg-[rgb(180_28_62)];
   }
 
   .button-quiet {
-    @apply border border-mute/50 bg-panel/50 text-ink hover:border-ink;
+    @apply border border-mute/60 bg-page text-ink hover:border-ink;
   }
 
   .button-solid {
-    @apply bg-ink text-white hover:bg-ink/85;
+    @apply bg-[rgb(21_23_27)] text-white hover:bg-black;
   }
 
   .text-link {
@@ -126,36 +112,37 @@
   }
 
   .card {
-    @apply rounded-3xl border border-line bg-panel/70;
+    @apply border border-line bg-panel;
   }
 
   .shot {
-    @apply overflow-hidden rounded-2xl border border-line bg-panel;
+    @apply overflow-hidden border border-line bg-panel;
   }
 
-  /* A row of choices in one pill. The chosen one carries the dawn gradient. */
+  /* A row of choices. The chosen one is crimson. */
   .choices {
-    @apply flex flex-wrap gap-2 sm:inline-flex sm:gap-1 sm:rounded-full sm:border sm:border-line sm:bg-panel/80 sm:p-1;
+    @apply flex flex-wrap gap-1;
   }
 
   .choice {
-    @apply min-h-11 rounded-full px-4 font-medium text-mute transition-colors hover:text-ink;
+    @apply min-h-11 bg-panel px-4 font-medium text-mute transition-colors hover:text-ink;
   }
 
-  /* On phones the row can wrap, so each choice is its own pill. */
-  .choices > .choice {
-    @apply bg-panel sm:bg-transparent;
+  .choice[aria-pressed='true'] {
+    @apply bg-crimson text-white;
   }
 
-  .choices > .choice[aria-pressed='true'],
-  .choice[aria-pressed='true'],
-  .choice[aria-current] {
-    background: var(--dawn);
-    color: #151929;
+  /* The main menu: a bar at the bottom of phones, plain links in the header from md up. */
+  .menu-link {
+    @apply flex min-h-11 items-center px-3 font-medium text-mute transition-colors hover:text-ink;
   }
 
-  .round-button {
-    @apply flex h-12 w-12 items-center justify-center rounded-full border border-line bg-panel/80 text-ink transition hover:border-ink active:scale-[0.95];
+  .menu-link[aria-current] {
+    @apply bg-crimson text-white md:bg-transparent md:text-ink md:underline md:decoration-crimson md:decoration-[3px] md:underline-offset-8;
+  }
+
+  .square-button {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center border border-line bg-panel text-ink transition-colors hover:border-ink;
   }
 }
 
@@ -164,71 +151,118 @@ dialog.viewer {
   height: 100dvh;
   max-width: none;
   max-height: none;
-  background: rgb(10 12 20);
-  color: #fff;
+  overflow: hidden;
+  background: rgb(var(--page));
+  color: rgb(var(--ink));
 }
 
 dialog.viewer::backdrop {
   background: transparent;
 }
 
-/* The deck in the opening. data-at is each card's place: front, two behind, then out of sight. */
-.deck-card {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 1.75rem;
-  background: rgb(var(--panel));
-  box-shadow: 0 24px 60px -20px rgb(5 8 20 / 0.6);
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease-out;
+/* Every picture shares this frame: full width on phones, one 16:9 shape from sm up. */
+.viewer-space {
+  container-type: size;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
 }
 
-.deck-card[data-at='front'] {
-  z-index: 4;
+.viewer-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
-.deck-card[data-at='second'] {
-  z-index: 3;
-  transform: translate(9%, 1%) rotate(5deg) scale(0.96);
-}
-
-.deck-card[data-at='third'] {
-  z-index: 2;
-  transform: translate(-8%, 2%) rotate(-5deg) scale(0.94);
-}
-
-.deck-card[data-at='waiting'] {
-  z-index: 1;
-  opacity: 0;
-  transform: scale(0.9);
-}
-
-.deck-card[data-at='gone'] {
-  z-index: 5;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-45%, 4%) rotate(-14deg);
-}
-
-.deck-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgb(var(--page));
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.5s ease-out;
-}
-
-.deck-card[data-at='second']::after,
-.deck-card[data-at='third']::after {
-  opacity: 0.4;
-}
-
-@keyframes deal {
-  from {
-    transform: none;
+@media (min-width: 640px) {
+  .viewer-frame {
+    width: min(100cqw, 1200px, 100cqh * 16 / 9);
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
+}
+
+/* A phone on its side has no room for thumbnails. */
+@media (max-height: 480px) {
+  .viewer-strip {
+    display: none;
+  }
+}
+
+.viewer-scroll {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y pinch-zoom;
+  scrollbar-width: none;
+}
+
+.viewer-scroll.overflow-auto {
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+/* While a picture travels between the page and the viewer, the frame must not cut it off. */
+dialog[data-flying] .viewer-scroll {
+  overflow: visible;
+}
+
+/* Grid squares around a picture that does not fill the frame. */
+.pixel-paper {
+  --pitch: 16px;
+  background:
+    linear-gradient(90deg, rgb(var(--page)) 10%, transparent 10% 90%, rgb(var(--page)) 90%) 0 0 / var(--pitch) var(--pitch),
+    linear-gradient(rgb(var(--page)) 10%, transparent 10% 90%, rgb(var(--page)) 90%) 0 0 / var(--pitch) var(--pitch),
+    rgb(var(--cell));
+}
+
+@media (min-width: 768px) {
+  .pixel-paper {
+    --pitch: 24px;
+  }
+}
+
+/* Covers the pictures only while its squares are changing one into the next. */
+.pixel-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.pixel-cover[data-on] {
+  visibility: visible;
+}
+
+/* The chosen row fills with crimson in square steps. */
+.row-on {
+  background: rgb(var(--crimson));
+  color: #fff;
+  animation: fill 0.35s steps(14) backwards;
+}
+
+@keyframes fill {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The app screen in the opening. While the squares build it on the canvas, the real pictures step aside. */
+.stage {
+  outline: 1px solid rgb(var(--line));
+}
+
+.stage[data-building] img {
+  opacity: 0;
+}
+
+.grid-fade {
+  mask-image: linear-gradient(transparent, #000 18%, #000 78%, transparent);
 }
 
 /* Skills that open a list of projects. */
@@ -281,14 +315,14 @@ dialog.viewer::backdrop {
   animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
-.deck-card[data-at='second'],
-.deck-card[data-at='third'] {
-  animation: deal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  /* The first app waits for the squares. */
+  .js .stage:not([data-ready]) img {
+    opacity: 0;
   }
 
   .js [data-reveal] {
@@ -316,11 +350,11 @@ dialog.viewer::backdrop {
 
 @keyframes lit {
   from {
-    opacity: 0.45;
+    opacity: 0.65;
   }
 }
 
-/* Theme change opens from the button. */
+/* The new theme comes down in square steps. */
 ::view-transition-group(*) {
   animation-duration: 0.4s;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
@@ -331,16 +365,16 @@ html[data-transition='theme']::view-transition-old(root) {
 }
 
 html[data-transition='theme']::view-transition-new(root) {
-  animation: open 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: open 0.5s steps(12);
   mix-blend-mode: normal;
 }
 
 @keyframes open {
   from {
-    clip-path: circle(0 at var(--from-x) var(--from-y));
+    clip-path: inset(0 0 100% 0);
   }
   to {
-    clip-path: circle(150vmax at var(--from-x) var(--from-y));
+    clip-path: inset(0);
   }
 }
 

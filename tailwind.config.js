@@ -10,7 +10,7 @@ module.exports = {
         ink: 'rgb(var(--ink) / <alpha-value>)',
         mute: 'rgb(var(--mute) / <alpha-value>)',
         line: 'rgb(var(--line) / <alpha-value>)',
-        sky: 'rgb(var(--sky) / <alpha-value>)',
+        crimson: 'rgb(var(--crimson) / <alpha-value>)',
         accent: 'rgb(var(--accent) / <alpha-value>)',
       },
       fontFamily: {

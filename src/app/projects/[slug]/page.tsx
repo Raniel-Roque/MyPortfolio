@@ -22,7 +22,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className="wrap pb-20 pt-10 md:pt-16">
-      <Link href="/work" className="inline-flex min-h-11 items-center font-medium text-mute transition-colors hover:text-ink">
+      <Link href="/#projects" className="inline-flex min-h-11 items-center font-medium text-mute transition-colors hover:text-ink">
         All projects
       </Link>
       <header className="enter mt-4 grid gap-6 lg:grid-cols-2 lg:gap-14">

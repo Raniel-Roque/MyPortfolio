@@ -2,11 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { projects } from '../data/projects';
 import { skills } from '../data/skills';
 
 const usedIn = (skill: string) => projects.filter((p) => p.tech.includes(skill));
+const isUsed = (skill: string) => usedIn(skill).length > 0;
 
 function Results({ skill }: { skill: string }) {
   return (
@@ -19,7 +20,7 @@ function Results({ skill }: { skill: string }) {
             <li key={project.slug} className="rise" style={{ animationDelay: `${i * 60}ms` }}>
               <Link
                 href={`/projects/${project.slug}`}
-                className="-mx-2 flex items-center gap-4 rounded-xl p-2 font-medium transition-colors hover:bg-line/50 hover:text-accent"
+                className="-mx-2 flex items-center gap-4 p-2 font-medium transition-colors hover:bg-line/50 hover:text-accent"
               >
                 <Image
                   src={cover.src}
@@ -27,7 +28,7 @@ function Results({ skill }: { skill: string }) {
                   width={cover.w}
                   height={cover.h}
                   sizes="96px"
-                  className={`h-14 w-24 shrink-0 rounded-lg ${project.coverFit === 'contain' ? 'bg-[#4b4673] object-contain' : 'object-cover object-left-top'}`}
+                  className={`h-14 w-24 shrink-0 ${project.coverFit === 'contain' ? 'bg-[#4b4673] object-contain' : 'object-cover object-left-top'}`}
                 />
                 <span className="min-w-0 break-words">{project.title}</span>
               </Link>
@@ -41,6 +42,22 @@ function Results({ skill }: { skill: string }) {
 
 export default function SkillExplorer() {
   const [skill, setSkill] = useState('Laravel');
+  const pressed = useRef<{ button: HTMLElement; top: number } | null>(null);
+
+  // On phones the results open inside the list. Keep the pressed skill where it was when the old results close above it.
+  useLayoutEffect(() => {
+    if (!pressed.current) return;
+    const { button, top } = pressed.current;
+    pressed.current = null;
+    const shift = button.getBoundingClientRect().top - top;
+    if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+  }, [skill]);
+
+  const choose = (item: string, button: HTMLElement) => {
+    if (item === skill) return;
+    pressed.current = { button, top: button.getBoundingClientRect().top };
+    setSkill(item);
+  };
 
   return (
     <div className="mt-10 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-14">
@@ -52,24 +69,21 @@ export default function SkillExplorer() {
           <div key={name}>
             <dt className="font-semibold text-mute">{name}</dt>
             <dd className="mt-1 flex flex-wrap items-center gap-x-5 text-lg">
-              {items.map((item) =>
-                usedIn(item).length > 0 ? (
-                  <button
-                    key={item}
-                    type="button"
-                    aria-pressed={item === skill}
-                    onClick={() => setSkill(item)}
-                    className={`skill min-h-11 font-semibold ${item === skill ? 'text-accent' : 'text-ink hover:text-accent'}`}
-                  >
-                    {item}
-                  </button>
-                ) : (
-                  <span key={item} className="flex min-h-11 items-center">
-                    {item}
-                  </span>
-                ),
-              )}
+              {items.filter(isUsed).map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={item === skill}
+                  onClick={(e) => choose(item, e.currentTarget)}
+                  className={`skill min-h-11 min-w-11 text-left font-semibold ${item === skill ? 'text-accent' : 'text-ink hover:text-accent'}`}
+                >
+                  {item}
+                </button>
+              ))}
             </dd>
+            {items.some((item) => !isUsed(item)) && (
+              <dd className="mt-1 leading-relaxed text-mute">Also: {items.filter((item) => !isUsed(item)).join(', ')}</dd>
+            )}
             {items.includes(skill) && (
               <dd className="mt-3 lg:hidden">
                 <Results skill={skill} />

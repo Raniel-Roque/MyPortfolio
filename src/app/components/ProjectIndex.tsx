@@ -33,6 +33,9 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
                 {project.title}
               </Link>
               <p className="mt-2 max-w-[48ch] text-lg leading-relaxed text-mute lg:hidden">{project.short}</p>
+              <p className="mt-3 text-mute lg:hidden">
+                {project.client}, {project.date}
+              </p>
             </li>
           );
         })}
@@ -50,7 +53,12 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
             />
           ))}
         </div>
-        <p key={current.slug} className="swap mt-5 min-h-[5.25rem] text-lg leading-relaxed">{current.short}</p>
+        <div key={current.slug} className="swap mt-5 min-h-[7.5rem]">
+          <p className="text-lg leading-relaxed">{current.short}</p>
+          <p className="mt-2 text-mute">
+            {current.client}, {current.date}
+          </p>
+        </div>
       </div>
     </div>
   );

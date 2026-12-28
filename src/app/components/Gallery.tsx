@@ -31,6 +31,7 @@ export default function Gallery({ shots, rows }: { shots: Shot[]; rows: number[]
                     aria-label={`Enlarge: ${shot.caption}`}
                   >
                     <Image
+                      data-shot={shot.src}
                       src={shot.src}
                       alt={shot.caption}
                       width={shot.w}
