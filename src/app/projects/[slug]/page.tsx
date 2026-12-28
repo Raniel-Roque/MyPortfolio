@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Gallery from '../../components/Gallery';
+import Typed from '../../components/Typed';
 import { getProject, projects } from '../../data/projects';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,9 +26,9 @@ export default async function ProjectPage({ params }: Props) {
       <Link href="/#projects" className="inline-flex min-h-11 items-center font-medium text-mute transition-colors hover:text-ink">
         All projects
       </Link>
-      <header className="enter mt-4 grid gap-6 lg:grid-cols-2 lg:gap-14">
+      <header className="mt-4 grid gap-6 lg:grid-cols-2 lg:gap-14">
         <div>
-          <h1 className="type-page">{project.title}</h1>
+          <Typed key={project.slug} as="h1" className="type-page" text={project.title} />
           <p className="mt-5 text-mute">
             {project.client}, {project.date}
           </p>

@@ -4,6 +4,8 @@ module.exports = {
   content: ["./src/app/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
+      // Buttons only. A button inside a bar uses `control`; the bar around it uses `bar`.
+      borderRadius: { control: '10px', bar: '14px' },
       colors: {
         page: 'rgb(var(--page) / <alpha-value>)',
         panel: 'rgb(var(--panel) / <alpha-value>)',

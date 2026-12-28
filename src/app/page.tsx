@@ -9,6 +9,7 @@ import PixelStage from './components/PixelStage';
 import ProjectIndex from './components/ProjectIndex';
 import Showcase from './components/Showcase';
 import SkillExplorer from './components/SkillExplorer';
+import Typed from './components/Typed';
 import { getProject } from './data/projects';
 import { EMAIL, RESUME } from './data/site';
 
@@ -64,7 +65,7 @@ export default function Home() {
     <>
       <PixelStage
         apps={opening}
-        title={<h1 className="type-hero">Hi, I’m Raniel Roque</h1>}
+        title={<Typed as="h1" className="type-hero" text="Hi, I’m Raniel Roque" />}
       >
         <p className="max-w-[42ch] text-lg leading-relaxed text-mute">
           I’m an IT and full-stack developer in Tarlac, Philippines. I built and deployed three web apps for Brookside Group of Companies with Laravel, and I also work with React and Next.js.
@@ -81,12 +82,12 @@ export default function Home() {
 
       <div id="projects">
         <section className="wrap pt-20 md:pt-28">
-          <h2 className="type-section mb-12 max-w-[24ch] lg:mb-16">Three apps deployed at Brookside Group of Companies</h2>
+          <Typed className="type-section mb-12 max-w-[24ch] lg:mb-16" text="Three apps deployed at Brookside Group of Companies" />
           <Showcase items={showcase} />
         </section>
 
         <section className="wrap pt-28 md:pt-36">
-          <h2 className="type-section mb-10 md:mb-14">Other projects</h2>
+          <Typed className="type-section mb-10 md:mb-14" text="Other projects" />
           <ProjectIndex projects={others} />
         </section>
       </div>
@@ -94,7 +95,7 @@ export default function Home() {
       <section id="experience" className="wrap pt-28 md:pt-44">
         <GlassCard className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[4fr_8fr] lg:gap-14 lg:p-14">
           <div>
-            <h2 className="type-section">Work experience</h2>
+            <Typed className="type-section" text="Work experience" />
             <p className="mt-6 text-lg font-semibold">Brookside Group of Companies</p>
             <p className="mt-1 text-mute">IT / Web Developer, internship (OJT)</p>
             <p className="text-mute">Nov 2025 – Feb 2026</p>
@@ -117,7 +118,7 @@ export default function Home() {
       </section>
 
       <section id="skills" className="wrap pt-28 md:pt-44">
-        <h2 className="type-section">Technical skills</h2>
+        <Typed className="type-section" text="Technical skills" />
         <p className="mt-4 text-lg text-mute">Choose an underlined skill to see where I used it.</p>
         <SkillExplorer />
       </section>
@@ -134,7 +135,7 @@ export default function Home() {
           />
         </div>
         <div>
-          <h2 className="type-section max-w-[20ch]">Cum Laude and Programmer of the Year</h2>
+          <Typed className="type-section max-w-[20ch]" text="Cum Laude and Programmer of the Year" />
           <h3 className="mt-10 type-label">Bachelor of Science in Information Technology</h3>
           <p className="mt-2 text-mute">Dominican College of Tarlac, Inc., 2026</p>
           <p className="mt-4 max-w-[52ch] text-lg leading-relaxed">
@@ -147,7 +148,7 @@ export default function Home() {
       </section>
 
       <section className="wrap pt-28 md:pt-44">
-        <h2 className="type-section mb-10">Certificates</h2>
+        <Typed className="type-section mb-10" text="Certificates" />
         <Certificates />
       </section>
 
@@ -157,7 +158,7 @@ export default function Home() {
       <section id="contact" className="on-crimson">
         <div className="wrap pb-16 pt-10 md:pb-24 md:pt-14 lg:grid lg:grid-cols-[8fr_4fr] lg:items-end lg:gap-14">
           <div>
-            <h2 className="type-hero">Contact me</h2>
+            <Typed className="type-hero" text="Contact me" />
             <p className="mt-4 max-w-[46ch] text-lg leading-relaxed">
               Hiring a developer, or need something built? Send me an email.
             </p>

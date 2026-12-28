@@ -30,7 +30,9 @@ typography:
     fontSize: 1.125rem
     lineHeight: 1.625
 rounded:
-  all: 0
+  control: 10px
+  bar: 14px
+  other: 0
 ---
 
 # Design
@@ -66,7 +68,7 @@ One family, Archivo, stored in `src/app/fonts/`. Headings use its wide, heavy en
 
 ## Shape
 
-Square corners everywhere. Thin lines separate; only glass has a shadow.
+Buttons have soft corners: `rounded-control` (10px), and `rounded-bar` (14px) for a bar that holds buttons. Everything else, such as pictures, text boxes, and the grid, keeps square corners. Thin lines separate; only glass has a shadow.
 
 ## Glass
 
@@ -82,6 +84,8 @@ Text boxes are frosted glass (`GlassCard.tsx`, `.glass`). Crimson squares sit be
 
 ## Motion
 
+Main headings on the home page, and the title of each project page, type themselves the first time they are seen (`Typed.tsx`), then never again until the page reloads. Use it for those only, not for small headings or body text.
+
 The grid is the one big movement. Everything else is a short fade or a colour change, except the viewer: a picture grows out of its place on the page and returns there. The changing apps can be paused, stop when a visitor picks one, and wait while the pointer or keyboard focus is on them. With reduced motion, the grid is still and apps switch at once.
 
 ## Picture viewer
@@ -90,7 +94,7 @@ The grid is the one big movement. Everything else is a short fade or a colour ch
 
 ## Controls
 
-- `.button-main` (crimson), `.button-quiet` (outline), `.button-solid` (charcoal, on the contact band).
+- `.button-main` (crimson), `.button-quiet` (outline), `.button-solid` (charcoal, on the contact band), `.button-glass` (frosted, always with `PixelBits` behind it).
 - `.choice` for picking one of several. `.square-button` for icons. `.menu-link` for the main menu.
 - Every control is at least 44px high.
 - The theme button is a pixel sun or moon (`ThemeIcon.tsx`) with no box. It shows the theme you would switch to.

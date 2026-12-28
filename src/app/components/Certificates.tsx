@@ -48,7 +48,7 @@ export default function Certificates() {
               type="button"
               aria-pressed={i === selected}
               onClick={() => setSelected(i)}
-              className={`flex min-h-12 w-full items-baseline justify-between gap-6 px-4 py-3 text-left ${
+              className={`flex min-h-12 w-full rounded-control items-baseline justify-between gap-6 px-4 py-3 text-left ${
                 i === selected ? 'row-on' : 'text-mute transition-colors hover:text-ink'
               }`}
             >

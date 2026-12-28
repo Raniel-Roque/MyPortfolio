@@ -21,7 +21,7 @@ function Results({ skill }: { skill: string }) {
             <li key={project.slug} className="rise" style={{ animationDelay: `${i * 60}ms` }}>
               <Link
                 href={`/projects/${project.slug}`}
-                className="-mx-2 flex items-center gap-4 p-2 font-medium transition-colors hover:bg-line/50 hover:text-accent"
+                className="-mx-2 flex items-center gap-4 rounded-control p-2 font-medium transition-colors hover:bg-line/50 hover:text-accent"
               >
                 <Image
                   src={cover.src}

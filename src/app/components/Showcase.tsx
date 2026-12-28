@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Project, Shot } from '../data/projects';
 import ExpandMark from './ExpandMark';
+import PixelBits from './PixelBits';
 import Viewer from './Viewer';
 
 type Item = { project: Project; name: string; result: string; screens: { shot: number; label: string }[] };
@@ -99,20 +100,22 @@ export default function Showcase({ items }: { items: Item[] }) {
         {items.map((item, i) => (
           <article
             key={item.project.slug}
-            className={`transition-opacity duration-500 lg:flex lg:min-h-[78vh] lg:flex-col lg:justify-center ${i === at ? '' : 'lg:opacity-75'}`}
+            className="lg:flex lg:min-h-[78vh] lg:flex-col lg:justify-center"
           >
-            <h3 className="type-item">{item.project.title}</h3>
-            <p className="mt-2 text-mute">{item.project.date}</p>
-            <p className="mt-4 max-w-[44ch] text-lg leading-relaxed">{item.project.short}</p>
-            <p className="mt-3 max-w-[44ch] text-lg font-semibold leading-relaxed">{item.result}</p>
-            <Link
-              href={`/projects/${item.project.slug}`}
-              aria-label={`View project: ${item.project.title}`}
-              className="text-link mt-4 inline-flex min-h-11 items-center self-start"
-            >
-              View project
-            </Link>
-            <div className="mt-6 lg:hidden">
+            {/* Only the text dims. Fading the glass button too would switch its blur off. */}
+            <div className={`transition-opacity duration-500 ${i === at ? '' : 'lg:opacity-75'}`}>
+              <h3 className="type-item">{item.project.title}</h3>
+              <p className="mt-2 text-mute">{item.project.date}</p>
+              <p className="mt-4 max-w-[44ch] text-lg leading-relaxed">{item.project.short}</p>
+              <p className="mt-3 max-w-[44ch] text-lg font-semibold leading-relaxed">{item.result}</p>
+            </div>
+            <div className="group relative isolate mt-7 w-fit">
+              <PixelBits className="transition-transform duration-300 group-hover:-translate-x-6" />
+              <Link href={`/projects/${item.project.slug}`} aria-label={`View project: ${item.project.title}`} className="button button-glass">
+                View project
+              </Link>
+            </div>
+            <div className="mt-9 lg:hidden">
               <Screens items={[item]} current={item} chosen={chosen} onChoose={(s) => choose(item, s)} onOpen={() => enlarge(item)} />
             </div>
           </article>
@@ -120,18 +123,21 @@ export default function Showcase({ items }: { items: Item[] }) {
       </div>
       <div className="hidden lg:block">
         <div className="sticky top-[max(6.5rem,calc(50vh-17rem))] pb-10">
-          <div role="group" aria-label="Choose an app" className="mb-3 flex gap-6">
-            {items.map((item, i) => (
-              <button
-                key={item.project.slug}
-                type="button"
-                aria-pressed={i === at}
-                onClick={() => goTo(i)}
-                className={`min-h-11 font-semibold transition-colors ${i === at ? 'skill text-accent' : 'text-mute hover:text-ink'}`}
-              >
-                {item.name}
-              </button>
-            ))}
+          <div className="relative isolate mb-5 w-fit">
+            <PixelBits />
+            <div role="group" aria-label="Choose an app" className="button-glass flex rounded-bar p-[3px]">
+              {items.map((item, i) => (
+                <button
+                  key={item.project.slug}
+                  type="button"
+                  aria-pressed={i === at}
+                  onClick={() => goTo(i)}
+                  className={`min-h-11 rounded-control px-4 font-semibold transition-colors ${i === at ? 'bg-crimson text-white' : 'text-ink hover:text-accent'}`}
+                >
+                  {item.name}
+                </button>
+              ))}
+            </div>
           </div>
           <Screens items={items} current={items[at]} chosen={chosen} onChoose={(s) => choose(items[at], s)} onOpen={() => enlarge(items[at])} />
         </div>

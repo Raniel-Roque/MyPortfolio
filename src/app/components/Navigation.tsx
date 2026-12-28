@@ -64,7 +64,7 @@ export default function Navigation() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="-mr-[11px] flex h-11 w-11 items-center justify-center text-ink transition-colors hover:text-accent"
+            className="-mr-[11px] flex h-11 w-11 items-center justify-center rounded-control text-ink transition-colors hover:text-accent"
             aria-label="Switch between light and dark theme"
           >
             <ThemeIcon />
@@ -73,7 +73,7 @@ export default function Navigation() {
       </header>
       {/* Bottom of the screen on phones, centered in the header from md up. */}
       <nav aria-label="Main" className="pointer-events-none fixed inset-x-0 bottom-3 z-50 flex justify-center px-2 md:bottom-auto md:top-[1.125rem]">
-        <div className="pointer-events-auto flex max-w-full overflow-x-auto p-1 glass glass-menu glass-box [scrollbar-width:none] md:gap-2 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:[backdrop-filter:none]">
+        <div className="pointer-events-auto flex max-w-full overflow-x-auto rounded-bar p-1 glass glass-menu glass-box [scrollbar-width:none] md:gap-2 md:border-0 md:bg-transparent md:p-0 md:shadow-none md:[backdrop-filter:none]">
           {links.map((link) => (
             <Link
               key={link.id}
