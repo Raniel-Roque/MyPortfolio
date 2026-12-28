@@ -1,0 +1,57 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import { useState } from 'react';
+import type { Project } from '../data/projects';
+
+const fit = (project: Project) =>
+  project.coverFit === 'contain' ? 'bg-[#4b4673] object-contain' : 'object-cover';
+
+/** Large names on the left. The picture follows the pointer or keyboard. On phones each name has its own picture. */
+export default function ProjectIndex({ projects }: { projects: Project[] }) {
+  const [at, setAt] = useState(0);
+  const current = projects[at];
+
+  return (
+    <div className="lg:grid lg:grid-cols-[6fr_5fr] lg:items-center lg:gap-14">
+      <ul className="space-y-12 lg:space-y-0">
+        {projects.map((project, i) => {
+          const cover = project.shots[project.cover];
+          return (
+            <li key={project.slug} className="group relative lg:border-t lg:border-line lg:last:border-b" onPointerEnter={() => setAt(i)}>
+              <div className="shot mb-5 aspect-[3/2] lg:hidden">
+                <Image src={cover.src} alt={`${project.title}: ${cover.caption}`} width={cover.w} height={cover.h} sizes="100vw" className={`h-full w-full ${fit(project)}`} />
+              </div>
+              <Link
+                href={`/projects/${project.slug}`}
+                onFocus={() => setAt(i)}
+                className={`block text-3xl font-semibold tracking-[-0.02em] transition-colors after:absolute after:inset-0 lg:py-7 lg:text-6xl ${
+                  i === at ? 'lg:text-accent' : 'lg:text-mute'
+                }`}
+              >
+                {project.title}
+              </Link>
+              <p className="mt-2 max-w-[48ch] text-lg leading-relaxed text-mute lg:hidden">{project.short}</p>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="hidden lg:block" aria-hidden="true">
+        <div className="shot relative aspect-[3/2]">
+          {projects.map((project, i) => (
+            <Image
+              key={project.slug}
+              src={project.shots[project.cover].src}
+              alt=""
+              fill
+              sizes="520px"
+              className={`screen ${fit(project)} ${i === at ? 'screen-on' : ''}`}
+            />
+          ))}
+        </div>
+        <p key={current.slug} className="swap mt-5 min-h-[5.25rem] text-lg leading-relaxed">{current.short}</p>
+      </div>
+    </div>
+  );
+}
