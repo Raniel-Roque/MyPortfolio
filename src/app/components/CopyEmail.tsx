@@ -11,7 +11,7 @@ type Props = {
 
 export default function CopyEmail({ email, addressId }: Props) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
-  const timer = useRef<number>();
+  const timer = useRef<number | undefined>(undefined);
 
   const copy = async () => {
     window.clearTimeout(timer.current);

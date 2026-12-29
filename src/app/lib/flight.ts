@@ -9,8 +9,11 @@ export function findOnPage(src: string) {
   });
 }
 
-/** Styles that place the viewer's picture exactly over the same picture on the page, cropped the same way. */
-export function placeOver(img: HTMLImageElement, stage: HTMLElement, shot: Shot) {
+/**
+ * Two keyframes: the viewer's picture exactly over the same picture on the page, and at rest in the viewer.
+ * A picture the page crops is also clipped. The others only move and scale, which the graphics card does by itself.
+ */
+export function flightPath(img: HTMLImageElement, stage: HTMLElement, shot: Shot): [Keyframe, Keyframe] {
   const r = img.getBoundingClientRect();
   const style = getComputedStyle(img);
   const padX = parseFloat(style.paddingLeft);
@@ -25,21 +28,18 @@ export function placeOver(img: HTMLImageElement, stage: HTMLElement, shot: Shot)
   const left = (s.width - shot.w * fit) / 2;
   const top = (s.height - shot.h * fit) / 2;
   const scale = size / fit;
+  const page: Keyframe = {
+    transformOrigin: '0 0',
+    transform: `translate(${x - s.left - left * scale}px, ${y - s.top - top * scale}px) scale(${scale})`,
+  };
+  const rest: Keyframe = { transformOrigin: '0 0', transform: 'none' };
 
   // Cropped edges, measured in the stage's own pixels.
   const cropX = Math.max(0, view.x - x) / scale;
   const cropBottom = Math.max(0, y + shot.h * size - (view.y + view.h)) / scale;
-  return {
-    transformOrigin: '0 0',
-    transform: `translate(${x - s.left - left * scale}px, ${y - s.top - top * scale}px) scale(${scale})`,
-    clipPath: `inset(${top}px ${left + cropX}px ${top + cropBottom}px ${left + cropX}px)`,
-  };
-}
-
-/** The same picture at rest in the viewer. */
-export function atRest(stage: HTMLElement, shot: Shot) {
-  const fit = Math.min(stage.clientWidth / shot.w, stage.clientHeight / shot.h);
-  const left = (stage.clientWidth - shot.w * fit) / 2;
-  const top = (stage.clientHeight - shot.h * fit) / 2;
-  return { transformOrigin: '0 0', transform: 'none', clipPath: `inset(${top}px ${left}px)` };
+  if (cropX > 1 || cropBottom > 1) {
+    page.clipPath = `inset(${top}px ${left + cropX}px ${top + cropBottom}px ${left + cropX}px)`;
+    rest.clipPath = `inset(${top}px ${left}px)`;
+  }
+  return [page, rest];
 }

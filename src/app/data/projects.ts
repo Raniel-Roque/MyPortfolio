@@ -1,6 +1,6 @@
 export type Shot = { src: string; w: number; h: number; caption: string };
 
-export type Kind = 'web' | 'mobile' | 'hardware' | 'game';
+export type Kind = 'web' | 'mobile' | 'desktop' | 'hardware' | 'game';
 
 export type Project = {
   slug: string;
@@ -31,7 +31,7 @@ export const projects: Project[] = [
   {
     slug: 'fvp',
     kinds: ['web'],
-    tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS'],
+    tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS', 'MySQL', 'Docker', 'Chart.js'],
     title: 'Farm Visit Portal (FVP)',
     short: 'A farm visit slip system that lets security manage users, locations, and visit slips in one place.',
     summary:
@@ -64,7 +64,7 @@ export const projects: Project[] = [
   {
     slug: 'intellifire',
     kinds: ['hardware', 'web', 'mobile'],
-    tech: ['Arduino', 'Firebase'],
+    tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS', 'Firebase', 'Arduino', 'RESTful APIs'],
     title: 'IntelliFire',
     short: 'An automatic fire alarm that detects gas and fire with Arduino sensors and reports to a web app and an Android app.',
     summary:
@@ -97,7 +97,7 @@ export const projects: Project[] = [
   {
     slug: 'intellihatch',
     kinds: ['web'],
-    tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS'],
+    tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS', 'MySQL', 'Redis', 'Docker', 'Chart.js', 'OpenRouter', 'RESTful APIs'],
     title: 'IntelliHatch',
     short: 'A hatchery system that collects checklist forms and uses AI to analyze and report on what was submitted.',
     summary:
@@ -130,7 +130,7 @@ export const projects: Project[] = [
   {
     slug: 'ddss',
     kinds: ['web'],
-    tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS'],
+    tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS', 'MySQL', 'Redis', 'Docker'],
     title: 'Digital Disinfection Slip System (DDSS)',
     short: 'Tracks truck disinfection at farm facilities. Guards follow trips on a phone, and admins manage trucks, locations, and reports.',
     summary:
@@ -161,9 +161,43 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'freshenup-pos',
+    kinds: ['desktop', 'mobile'],
+    tech: ['TypeScript', 'React', 'Tailwind CSS', 'SQLite', 'Capacitor', 'Electron'],
+    title: 'FreshenUp POS',
+    short: 'An offline point-of-sale app for Windows and Android that takes orders, works out the change, and reports sales.',
+    summary:
+      'A point-of-sale system that runs on Windows and Android from one codebase and works fully offline. It covers dine-in and take-out orders, the menu, payments, and sales reports.',
+    client: 'Freelance project',
+    date: 'Jul 2026',
+    shots: [
+      { src: `${img}freshenup-pos/Order.png`, w: 1920, h: 920, caption: 'Taking an order, with sample items' },
+      { src: `${img}freshenup-pos/Reports.png`, w: 1920, h: 920, caption: 'Sales report, with sample data' },
+      { src: `${img}freshenup-pos/Menu.png`, w: 1920, h: 920, caption: 'Menu management, with sample items' },
+      { src: `${img}freshenup-pos/Mobile.png`, w: 1000, h: 2164, caption: 'Taking an order on a phone-sized screen, with sample items' },
+    ],
+    cover: 0,
+    rows: [[0], [1, 3], [2]],
+    sections: [
+      {
+        heading: 'The problem',
+        body: [
+          'A food counter has to take orders, work out change, and keep track of sales, even without an internet connection. It may also need to run on a Windows computer or an Android device.',
+        ],
+      },
+      {
+        heading: 'The solution',
+        body: [
+          'An offline app where staff pick items from the menu, mark the order as dine-in or take-out, and see the change at checkout. Reports show orders, revenue, and receipts for a day, week, month, year, or chosen dates.',
+          'One React and TypeScript codebase is packaged with Electron for Windows and Capacitor for Android. Data stays on the device in SQLite, and a backup made on one platform can be restored on the other.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'doctask',
     kinds: ['web'],
-    tech: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS'],
+    tech: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Convex', 'Clerk', 'Liveblocks', 'Tiptap', 'Electron'],
     title: 'DocTask',
     short: 'My capstone: a progressive web app where student teams write documents, track tasks, and get adviser feedback together.',
     summary:

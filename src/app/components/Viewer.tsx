@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
 import type { Shot } from '../data/projects';
-import { atRest, findOnPage, placeOver } from '../lib/flight';
+import { findOnPage, flightPath } from '../lib/flight';
 import { prefersStill } from '../lib/pixels';
 import { usePixelSwap } from '../lib/usePixelSwap';
 
@@ -13,8 +13,8 @@ type Props = {
   onChange: (index: number | null) => void;
 };
 
-const OPEN = 480;
-const CLOSE = 340;
+const OPEN = 360;
+const CLOSE = 280;
 const curve = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
 function Icon({ d }: { d: string }) {
@@ -40,10 +40,12 @@ export default function Viewer({ shots, index, onChange }: Props) {
   const away = useRef<HTMLImageElement | null>(null);
   const press = useRef<{ x: number; y: number; left: number; top: number; moved: boolean } | null>(null);
   const [zoom, setZoom] = useState<{ w: number; h: number } | null>(null);
+  // The other pictures load once the first has landed, so they do not slow it down.
+  const [landed, setLanded] = useState(false);
   const open = index !== null;
   const shot = index === null ? null : shots[index];
 
-  usePixelSwap(frame, canvas, index, { axis: 'x', time: 800 });
+  usePixelSwap(frame, canvas, index, { axis: 'x', time: 560 });
 
   /** Hides the page's copy while the picture travels, so there are never two. */
   const lift = (img: HTMLImageElement | null) => {
@@ -52,14 +54,11 @@ export default function Viewer({ shots, index, onChange }: Props) {
     away.current = img;
   };
 
-  /** Fades everything but the picture. */
+  /** Fades everything but the picture, the dark background included. */
   const fade = (to: 0 | 1, duration: number) => {
     const box = dialog.current;
     if (!box) return;
-    const solid = 'rgb(21 23 27)';
-    const clear = 'rgb(21 23 27 / 0)';
     const options: KeyframeAnimationOptions = { duration, easing: 'ease-out', fill: to ? 'none' : 'forwards' };
-    box.animate({ backgroundColor: to ? [clear, solid] : [solid, clear] }, options);
     box.querySelectorAll('[data-chrome]').forEach((el) => el.animate({ opacity: to ? [0, 1] : [1, 0] }, options));
   };
 
@@ -70,6 +69,7 @@ export default function Viewer({ shots, index, onChange }: Props) {
     // Keeps the page from shifting when its scrollbar goes away.
     root.style.paddingRight = `${window.innerWidth - root.clientWidth}px`;
     root.style.overflow = 'hidden';
+    root.dataset.viewing = '';
     const source = shot && findOnPage(shot.src);
     if (!box.open) box.showModal();
 
@@ -80,19 +80,24 @@ export default function Viewer({ shots, index, onChange }: Props) {
         // The page's copy fills in until the larger file has loaded.
         picture.style.background = `url(${JSON.stringify(source.currentSrc)}) center / contain no-repeat`;
         box.dataset.flying = '';
-        const flight = picture.animate([placeOver(source, picture, shot), atRest(picture, shot)], { duration: OPEN, easing: curve });
+        const flight = picture.animate(flightPath(source, picture, shot), { duration: OPEN, easing: curve });
         lift(source);
         const land = () => {
           if (closing.current) return;
           delete box.dataset.flying;
           lift(null);
+          setLanded(true);
         };
         flight.finished.then(land, land);
-      } else picture.animate({ opacity: [0, 1] }, { duration: 300 });
+      } else {
+        const appear = () => setLanded(true);
+        picture.animate({ opacity: [0, 1] }, { duration: 300 }).finished.then(appear, appear);
+      }
     }
     return () => {
       root.style.overflow = '';
       root.style.paddingRight = '';
+      delete root.dataset.viewing;
     };
     // Runs when the viewer opens, not when the picture changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -131,6 +136,7 @@ export default function Viewer({ shots, index, onChange }: Props) {
     box?.getAnimations().forEach((a) => a.cancel());
     delete box?.dataset.flying;
     setZoom(null);
+    setLanded(false);
     onChange(null);
   };
 
@@ -143,7 +149,7 @@ export default function Viewer({ shots, index, onChange }: Props) {
     fade(0, CLOSE);
     if (target) {
       box.dataset.flying = '';
-      picture.animate([atRest(picture, shot), placeOver(target, picture, shot)], { duration: CLOSE, easing: 'cubic-bezier(0.5, 0, 0.1, 1)', fill: 'forwards' });
+      picture.animate(flightPath(target, picture, shot).reverse(), { duration: CLOSE, easing: 'cubic-bezier(0.5, 0, 0.1, 1)', fill: 'forwards' });
       lift(target);
     } else picture.animate({ opacity: [1, 0] }, { duration: CLOSE * 0.7, fill: 'forwards' });
     closing.current = window.setTimeout(finish, CLOSE);
@@ -195,6 +201,14 @@ export default function Viewer({ shots, index, onChange }: Props) {
     } else if (x && shots.length > 1) move(x);
   };
 
+  /** True for the empty space beside a picture that does not fill the frame. */
+  const isBeside = (e: MouseEvent<HTMLDivElement>) => {
+    if (zoom || !shot) return false;
+    const r = e.currentTarget.getBoundingClientRect();
+    const fit = Math.min(r.width / shot.w, r.height / shot.h);
+    return Math.abs(e.clientX - r.left - r.width / 2) > (shot.w * fit) / 2 || Math.abs(e.clientY - r.top - r.height / 2) > (shot.h * fit) / 2;
+  };
+
   // A mouse drags a zoomed picture. A finger swipes between pictures, or scrolls a zoomed one natively.
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -203,6 +217,7 @@ export default function Viewer({ shots, index, onChange }: Props) {
     if (zoom && e.pointerType === 'mouse') view.setPointerCapture(e.pointerId);
   };
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.style.cursor = isBeside(e) ? 'default' : '';
     const p = press.current;
     if (!p || !e.buttons) return;
     if (Math.hypot(e.clientX - p.x, e.clientY - p.y) > 5) p.moved = true;
@@ -218,8 +233,16 @@ export default function Viewer({ shots, index, onChange }: Props) {
   };
   const onPictureClick = (e: MouseEvent<HTMLDivElement>) => {
     if (press.current?.moved) return;
+    if (isBeside(e)) return close();
     const r = e.currentTarget.getBoundingClientRect();
     toggleZoom({ x: e.clientX - r.left, y: e.clientY - r.top });
+  };
+
+  /** The current picture, and the ones a single step away. */
+  const isNear = (i: number) => {
+    if (index === null || i === index) return true;
+    const steps = Math.abs(i - index);
+    return landed && Math.min(steps, shots.length - steps) === 1;
   };
 
   return (
@@ -235,77 +258,79 @@ export default function Viewer({ shots, index, onChange }: Props) {
       onKeyDown={onKeyDown}
     >
       {shot && index !== null && (
-        <div className="flex h-full flex-col gap-3 p-4 sm:gap-4 sm:px-8 sm:py-5">
-          <div data-chrome className="flex min-h-[3.25rem] items-center gap-2">
-            <p className="min-w-0 flex-1 pr-2 font-semibold leading-snug sm:text-lg" aria-live="polite">
-              {shot.caption}
-              {shots.length > 1 && <span className="ml-3 whitespace-nowrap text-base font-normal tabular-nums text-mute">{`${index + 1} of ${shots.length}`}</span>}
-            </p>
-            <button type="button" className="square-button" aria-label={zoom ? 'Zoom out' : 'Zoom in'} onClick={() => toggleZoom()}>
-              <Icon d={zoom ? 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M20 20l-4.9-4.9M8 10.5h5' : 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M20 20l-4.9-4.9M8 10.5h5M10.5 8v5'} />
-            </button>
-            <button type="button" className="square-button" aria-label="Close" onClick={close}>
-              <Icon d="M6 6l12 12M18 6L6 18" />
-            </button>
-          </div>
-          <div className="viewer-space" onClick={(e) => e.target === e.currentTarget && close()}>
-            <div ref={frame} className="viewer-frame">
-              <div data-chrome className="pixel-paper absolute inset-0" />
-              <div
-                ref={scroller}
-                className={`viewer-scroll ${zoom ? 'cursor-zoom-out overflow-auto' : 'cursor-zoom-in overflow-hidden'}`}
-                onPointerDown={onPointerDown}
-                onPointerMove={onPointerMove}
-                onPointerUp={onPointerUp}
-                onClick={onPictureClick}
-              >
-                <div ref={stage} className="relative h-full w-full" style={zoom ? { width: zoom.w, height: zoom.h } : undefined}>
+        <>
+          <div data-chrome className="viewer-veil" />
+          <div className="relative flex h-full flex-col gap-3 p-4 sm:gap-4 sm:px-8 sm:py-5">
+            <div data-chrome className="flex min-h-[3.25rem] items-center gap-2">
+              <p className="min-w-0 flex-1 pr-2 font-semibold leading-snug sm:text-lg" aria-live="polite">
+                {shot.caption}
+                {shots.length > 1 && <span className="ml-3 whitespace-nowrap text-base font-normal tabular-nums text-mute">{`${index + 1} of ${shots.length}`}</span>}
+              </p>
+              <button type="button" className="square-button" aria-label={zoom ? 'Zoom out' : 'Zoom in'} onClick={() => toggleZoom()}>
+                <Icon d={zoom ? 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M20 20l-4.9-4.9M8 10.5h5' : 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M20 20l-4.9-4.9M8 10.5h5M10.5 8v5'} />
+              </button>
+              <button type="button" className="square-button" aria-label="Close" onClick={close}>
+                <Icon d="M6 6l12 12M18 6L6 18" />
+              </button>
+            </div>
+            <div className="viewer-space" onClick={(e) => e.target === e.currentTarget && close()}>
+              <div ref={frame} className="viewer-frame">
+                <div
+                  ref={scroller}
+                  className={`viewer-scroll ${zoom ? 'cursor-zoom-out overflow-auto' : 'cursor-zoom-in overflow-hidden'}`}
+                  onPointerDown={onPointerDown}
+                  onPointerMove={onPointerMove}
+                  onPointerUp={onPointerUp}
+                  onClick={onPictureClick}
+                >
+                  <div ref={stage} className="relative h-full w-full" style={zoom ? { width: zoom.w, height: zoom.h } : undefined}>
+                    {shots.map((s, i) => (
+                      <Image
+                        key={s.src}
+                        data-picture
+                        src={s.src}
+                        alt={i === index ? s.caption : ''}
+                        aria-hidden={i !== index}
+                        fill
+                        draggable={false}
+                        loading={isNear(i) ? 'eager' : 'lazy'}
+                        sizes={zoom && i === index ? '(max-width: 639px) 250vw, 2400px' : '(min-width: 1280px) 1200px, 100vw'}
+                        className={`select-none object-contain ${i === index ? '' : 'opacity-0'} ${isNear(i) ? '' : 'hidden'}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <canvas ref={canvas} data-chrome aria-hidden="true" className="pixel-cover" />
+              </div>
+            </div>
+            {shots.length > 1 && (
+              <div data-chrome className="viewer-strip flex items-center justify-center gap-3">
+                <button type="button" className="square-button" aria-label="Previous picture" onClick={() => move(-1)}>
+                  <Icon d="M15 5l-7 7 7 7" />
+                </button>
+                <div ref={strip} className="relative flex min-w-0 gap-2 overflow-x-auto p-1.5 [scrollbar-width:none]">
                   {shots.map((s, i) => (
-                    <Image
+                    <button
                       key={s.src}
-                      data-picture
-                      src={s.src}
-                      alt={i === index ? s.caption : ''}
-                      aria-hidden={i !== index}
-                      fill
-                      draggable={false}
-                      loading="eager"
-                      sizes={zoom && i === index ? '(max-width: 639px) 250vw, 2400px' : '(min-width: 1280px) 1200px, 100vw'}
-                      className={`select-none object-contain ${i === index ? '' : 'opacity-0'}`}
-                    />
+                      type="button"
+                      aria-label={`Show ${s.caption}`}
+                      aria-current={i === index || undefined}
+                      onClick={() => go(i)}
+                      className={`relative h-12 w-16 shrink-0 overflow-hidden bg-panel outline outline-2 transition-[opacity,outline-color] focus-visible:outline-white ${
+                        i === index ? 'outline-crimson' : 'opacity-60 outline-transparent hover:opacity-100'
+                      }`}
+                    >
+                      <Image src={s.src} alt="" fill sizes="64px" className="object-cover object-top" />
+                    </button>
                   ))}
                 </div>
+                <button type="button" className="square-button" aria-label="Next picture" onClick={() => move(1)}>
+                  <Icon d="M9 5l7 7-7 7" />
+                </button>
               </div>
-              <canvas ref={canvas} data-chrome aria-hidden="true" className="pixel-cover" />
-            </div>
+            )}
           </div>
-          {shots.length > 1 && (
-            <div data-chrome className="viewer-strip flex items-center justify-center gap-3">
-              <button type="button" className="square-button" aria-label="Previous picture" onClick={() => move(-1)}>
-                <Icon d="M15 5l-7 7 7 7" />
-              </button>
-              <div ref={strip} className="relative flex min-w-0 gap-2 overflow-x-auto p-1.5 [scrollbar-width:none]">
-                {shots.map((s, i) => (
-                  <button
-                    key={s.src}
-                    type="button"
-                    aria-label={`Show ${s.caption}`}
-                    aria-current={i === index || undefined}
-                    onClick={() => go(i)}
-                    className={`relative h-12 w-16 shrink-0 overflow-hidden bg-panel outline outline-2 transition-[opacity,outline-color] focus-visible:outline-white ${
-                      i === index ? 'outline-crimson' : 'opacity-60 outline-transparent hover:opacity-100'
-                    }`}
-                  >
-                    <Image src={s.src} alt="" fill sizes="64px" className="object-cover object-top" />
-                  </button>
-                ))}
-              </div>
-              <button type="button" className="square-button" aria-label="Next picture" onClick={() => move(1)}>
-                <Icon d="M9 5l7 7-7 7" />
-              </button>
-            </div>
-          )}
-        </div>
+        </>
       )}
     </dialog>
   );

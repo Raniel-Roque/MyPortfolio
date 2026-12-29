@@ -53,7 +53,9 @@ function Screens({
                 alt={on ? `${project.title}: ${s.caption}` : ''}
                 aria-hidden={!on}
                 fill
-                sizes="(min-width: 1024px) 760px, 100vw"
+                // The opening already loads each app's first screen, at this same size, so showing it at once costs nothing.
+                loading={i === 0 ? 'eager' : 'lazy'}
+                sizes="(min-width: 1024px) 780px, 100vw"
                 className={`screen ${fit(s)} ${on ? 'screen-on' : ''}`}
               />
             );

@@ -59,7 +59,7 @@ const opening = [showcase[1], showcase[0], showcase[2]].map(({ project, name, re
 const experience =
   'I developed and deployed three web applications for farm visits, disinfection tracking, and AI-powered hatchery analysis. DDSS digitized 100% of disinfection tracking. IntelliHatch cut manual data analysis time by about 95%.'.split(' ');
 
-const others = ['intellifire', 'last-slice', 'doctask', 'whispr'].map(getProject);
+const others = ['freshenup-pos', 'intellifire', 'last-slice', 'doctask', 'whispr'].map(getProject);
 
 export default function Home() {
   return (

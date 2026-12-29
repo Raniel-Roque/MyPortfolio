@@ -234,8 +234,29 @@ dialog.viewer {
   max-width: none;
   max-height: none;
   overflow: hidden;
-  background: rgb(var(--page));
+  background: transparent;
   color: rgb(var(--ink));
+  /* Lighter than usual, because a white page can show through behind it. */
+  --mute: 208 211 218;
+}
+
+/* A see-through dark layer over the page. It fades without the picture. No blur here: the browser would redo it for the
+   whole screen on every frame while a picture moves. */
+.viewer-veil {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--page) / 0.85);
+}
+
+/* The page's own glass rests while a picture is open, for the same reason. */
+html[data-viewing] :is(.glass, .button-glass) {
+  backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .viewer-veil {
+    background: rgb(var(--page));
+  }
 }
 
 dialog.viewer::backdrop {
@@ -289,19 +310,9 @@ dialog[data-flying] .viewer-scroll {
   overflow: visible;
 }
 
-/* Grid squares around a picture that does not fill the frame. */
-.pixel-paper {
-  --pitch: 16px;
-  background:
-    linear-gradient(90deg, rgb(var(--page)) 10%, transparent 10% 90%, rgb(var(--page)) 90%) 0 0 / var(--pitch) var(--pitch),
-    linear-gradient(rgb(var(--page)) 10%, transparent 10% 90%, rgb(var(--page)) 90%) 0 0 / var(--pitch) var(--pitch),
-    rgb(var(--cell));
-}
-
-@media (min-width: 768px) {
-  .pixel-paper {
-    --pitch: 24px;
-  }
+/* While the squares change a picture, the real ones step aside, because the canvas is clear around them. */
+.viewer-frame:has(.pixel-cover[data-on]) .viewer-scroll img {
+  visibility: hidden;
 }
 
 /* Covers the pictures only while its squares are changing one into the next. */

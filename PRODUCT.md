@@ -39,7 +39,7 @@ Confirmed as fixed:
 
 - Brookside Group of Companies, IT / Web Developer (OJT), Nov 2025 to Feb 2026: Farm Visit Portal (FVP), Digital Disinfection Slip System (DDSS) and IntelliHatch, with screenshots.
 - Results stated on the site: 100% of the tracking processes digitized, manual data analysis time cut by 95%, 5+ farm locations.
-- Other projects: IntelliFire, DocTask (capstone), Whispr and Last Slice (playable on itch.io).
+- Other projects: FreshenUp POS (freelance, Jul 2026), IntelliFire, DocTask (capstone), Whispr and Last Slice (playable on itch.io).
 - Bachelor of Science in Information Technology, Dominican College of Tarlac, Inc., 2026: Cum Laude, Programmer of the Year, and Best in Programming, Networking, Web Design and Development, and Internship.
 - Certificates listed in `src/app/data/certificates.ts`.
 - Graduation portrait by Archi Photo.

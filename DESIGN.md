@@ -96,7 +96,7 @@ The grid is the one big movement. Everything else is a short fade or a colour ch
 
 ## Picture viewer
 
-`Viewer.tsx` shows every picture in one frame: 16:9 from 640px up, full width and height on phones. Pictures are never cropped; grid squares fill the space around them. Zoom is always 2x (2.5x on phones). Do not size the viewer to the picture.
+`Viewer.tsx` shows every picture in one frame: 16:9 from 640px up, full width and height on phones. Pictures are never cropped. The page shows behind them through a dark see-through layer (`.viewer-veil`), in both themes. Never blur that layer: it covers the whole screen, so moving pictures would lag. Zoom is always 2x (2.5x on phones). Do not size the viewer to the picture.
 
 ## Controls
 

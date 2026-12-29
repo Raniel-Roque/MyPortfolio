@@ -4,7 +4,7 @@ import { clamp, ease, noise, prefersStill } from './pixels';
 type Options = {
   /** Which way the squares travel. Going back through the list reverses it. */
   axis: 'x' | 'y';
-  /** Fills the space around a picture with white instead of grid squares. */
+  /** Fills the space around a picture with white. Without it that space stays clear. */
   paper?: boolean;
   /** Length of a change, in ms. */
   time: number;
@@ -41,7 +41,7 @@ export function usePixelSwap(
 
     const style = getComputedStyle(box);
     const color = (name: string) => `rgb(${style.getPropertyValue(name)})`;
-    const [gap, cell, hot] = [color('--page'), color('--cell'), color('--crimson')];
+    const [gap, hot] = [color('--page'), color('--crimson')];
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     const pitch = window.innerWidth < 768 ? 16 : 24;
     const inset = pitch * 0.1;
@@ -61,13 +61,9 @@ export function usePixelSwap(
       const area: Box = { x: 0, y: 0, w: 0, h: 0 };
       if (!c) return { made, area };
       c.scale(ratio, ratio);
-      c.fillStyle = paper ? '#fff' : gap;
-      c.fillRect(0, 0, width, height);
-      if (!paper) {
-        c.fillStyle = cell;
-        for (let y = 0; y < height; y += pitch) {
-          for (let x = 0; x < width; x += pitch) c.fillRect(x + inset, y + inset, pitch - inset * 2, pitch - inset * 2);
-        }
+      if (paper) {
+        c.fillStyle = '#fff';
+        c.fillRect(0, 0, width, height);
       }
       if (img?.naturalWidth) {
         const scale = Math.min(width / img.naturalWidth, height / img.naturalHeight);
@@ -105,34 +101,46 @@ export function usePixelSwap(
       const inside = (a: Box, x: number, y: number) =>
         paper || (x + pitch > a.x && x < a.x + a.w && y + pitch > a.y && y < a.y + a.h);
 
+      // Only squares that are changing get drawn. The rest already show the old picture or the new one.
+      const settled = new Set<number>();
       const draw = (now: number) => {
         const t = clamp((now - start) / time);
         if (t >= 1) {
           delete cover.dataset.on;
           return;
         }
+        let square = -1;
         for (let y = 0, r = 0; y < height; y += pitch, r++) {
           for (let x = 0, c = 0; x < width; x += pitch, c++) {
+            square++;
+            if (settled.has(square)) continue;
+            const along = axis === 'x' ? x / width : y / height;
+            const delay = 0.55 * ((forward ? along : 1 - along) * 0.7 + noise(c, r, 5) * 0.3);
+            const u = clamp((t - delay) / 0.45);
+            if (u === 0) continue;
             const x1 = snap(x);
             const y1 = snap(y);
             const w = Math.min(snap(x + pitch), cover.width) - x1;
             const h = Math.min(snap(y + pitch), cover.height) - y1;
             if (w <= 0 || h <= 0) continue;
-            const along = axis === 'x' ? x / width : y / height;
-            const delay = 0.55 * ((forward ? along : 1 - along) * 0.7 + noise(c, r, 5) * 0.3);
-            const u = clamp((t - delay) / 0.45);
             const from = u < 0.5 ? old.made : next.made;
             const v = Math.abs(u * 2 - 1);
             ctx.globalAlpha = 1;
-            if (v === 1 || !(inside(old.area, x, y) || inside(next.area, x, y))) {
+            ctx.clearRect(x1, y1, w, h);
+            const empty = !(inside(old.area, x, y) || inside(next.area, x, y));
+            if (u === 1 || empty) settled.add(square);
+            if (empty) continue;
+            if (u === 1) {
               ctx.drawImage(from, x1, y1, w, h, x1, y1, w, h);
               continue;
             }
             // v runs from 1 (a piece of the picture) to 0 (a crimson square) and back.
             const k = ease(v);
             const edge = snap(inset * (1 - k));
-            ctx.fillStyle = gap;
-            ctx.fillRect(x1, y1, w, h);
+            if (paper) {
+              ctx.fillStyle = gap;
+              ctx.fillRect(x1, y1, w, h);
+            }
             ctx.fillStyle = hot;
             ctx.globalAlpha = 0.55 + 0.45 * noise(c, r, 2);
             ctx.fillRect(x1 + edge, y1 + edge, w - edge * 2, h - edge * 2);
@@ -148,15 +156,21 @@ export function usePixelSwap(
 
     // The old picture stays until the new one has loaded.
     const cancel = () => delete cover.dataset.on;
-    if (to.complete) {
-      if (to.naturalWidth) begin();
-      else cancel();
-      return;
+    let current = true;
+    // Unpacking a large picture takes a moment. It happens off the main thread first, but never holds the change up for long.
+    const prepare = () => {
+      const wait = new Promise((done) => window.setTimeout(done, 200));
+      Promise.race([to.decode().catch(() => {}), wait]).then(() => current && begin());
+    };
+    if (to.complete && !to.naturalWidth) cancel();
+    else if (to.complete) prepare();
+    else {
+      to.addEventListener('load', prepare);
+      to.addEventListener('error', cancel);
     }
-    to.addEventListener('load', begin);
-    to.addEventListener('error', cancel);
     return () => {
-      to.removeEventListener('load', begin);
+      current = false;
+      to.removeEventListener('load', prepare);
       to.removeEventListener('error', cancel);
     };
   }, [frame, canvas, index, axis, paper, time]);
