@@ -35,6 +35,8 @@ export default function Certificates() {
             aria-hidden={i !== selected}
             fill
             sizes="(min-width: 1024px) 580px, 100vw"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchPriority="low"
             className={`bg-white object-contain ${i === selected ? '' : 'opacity-0'}`}
           />
         ))}

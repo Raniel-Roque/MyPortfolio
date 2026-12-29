@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: 'class',
-  content: ["./src/app/**/*.{js,ts,jsx,tsx,mdx}"],
+  content: ['./src/app/**/*.{js,ts,jsx,tsx,mdx}'],
   theme: {
     extend: {
       // Buttons only. A button inside a bar uses `control`; the bar around it uses `bar`.
@@ -21,4 +21,4 @@ module.exports = {
     },
   },
   plugins: [],
-}
+};

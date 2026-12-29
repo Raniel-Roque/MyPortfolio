@@ -17,7 +17,12 @@ const squares = Array.from({ length: COLS * ROWS }, (_, i) => {
 
 function Corner({ className }: { className: string }) {
   return (
-    <svg viewBox={`0 0 ${COLS} ${ROWS}`} fill="currentColor" aria-hidden="true" className={`absolute w-[288px] text-crimson md:w-[432px] ${className}`}>
+    <svg
+      viewBox={`0 0 ${COLS} ${ROWS}`}
+      fill="currentColor"
+      aria-hidden="true"
+      className={`absolute w-[288px] text-crimson md:w-[432px] ${className}`}
+    >
       {squares.map(({ x, y, heat }) => (
         <rect key={`${x}-${y}`} x={x + 0.1} y={y + 0.1} width="0.8" height="0.8" opacity={heat} />
       ))}

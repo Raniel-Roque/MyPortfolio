@@ -135,14 +135,22 @@ function createGrid(section: HTMLElement, canvas: HTMLCanvasElement, frame: HTML
     for (let i = 0; i < cells.length; i++) {
       const cell = cells[i];
       const inside =
-        cell.x >= screen.x - 1 && cell.x < screen.x + screen.w - 1 && cell.y >= screen.y - 1 && cell.y < screen.y + screen.h - 1;
+        cell.x >= screen.x - 1 &&
+        cell.x < screen.x + screen.w - 1 &&
+        cell.y >= screen.y - 1 &&
+        cell.y < screen.y + screen.h - 1;
       if (inside) {
         // A finished screen covers these squares.
         if (!change) continue;
         const delay = 0.55 * ((cell.x - screen.x) / screen.w) * 0.6 + 0.55 * cell.beat * 0.4;
         const u = clamp((t - delay) / 0.45);
         const leaving = u < 0.5;
-        pieces.push({ img: leaving ? change.from : change.to, v: leaving ? 1 - u * 2 : u * 2 - 1, x: cell.x, y: cell.y });
+        pieces.push({
+          img: leaving ? change.from : change.to,
+          v: leaving ? 1 - u * 2 : u * 2 - 1,
+          x: cell.x,
+          y: cell.y,
+        });
         continue;
       }
       ctx.globalAlpha = 1;
@@ -345,18 +353,33 @@ export default function PixelStage({ apps, title, children }: { apps: App[]; tit
                   className={`object-cover object-top ${i === index ? 'opacity-100' : 'opacity-0'}`}
                 />
               ))}
-              <Link href={`/projects/${app.project.slug}`} aria-label={`View project: ${app.project.title}`} className="absolute inset-0 focus-visible:-outline-offset-4" />
+              <Link
+                href={`/projects/${app.project.slug}`}
+                aria-label={`View project: ${app.project.title}`}
+                className="absolute inset-0 focus-visible:-outline-offset-4"
+              />
             </div>
             <div data-quiet className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
               <div role="group" aria-label="Apps built for Brookside" className="choices">
                 {apps.map((a, i) => (
-                  <button key={a.name} type="button" aria-pressed={i === index} onClick={() => choose(i)} className="choice">
+                  <button
+                    key={a.name}
+                    type="button"
+                    aria-pressed={i === index}
+                    onClick={() => choose(i)}
+                    className="choice"
+                  >
                     {a.name}
                   </button>
                 ))}
               </div>
               {!still && (
-                <button type="button" onClick={() => setPlaying((p) => !p)} className="square-button" aria-label={playing ? 'Pause the changing apps' : 'Play the changing apps'}>
+                <button
+                  type="button"
+                  onClick={() => setPlaying((p) => !p)}
+                  className="square-button"
+                  aria-label={playing ? 'Pause the changing apps' : 'Play the changing apps'}
+                >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
                     {playing ? <path d="M6 5h4v14H6zM14 5h4v14h-4z" /> : <path d="M7 4.5v15l12-7.5z" />}
                   </svg>

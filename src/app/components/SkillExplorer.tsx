@@ -33,7 +33,10 @@ function Results({ skill }: { skill: string }) {
                   className={`h-14 w-24 shrink-0 ${project.coverFit === 'contain' ? 'bg-[#4b4673] object-contain' : 'object-cover object-left-top'}`}
                 />
                 <span className="min-w-0 break-words">{project.title}</span>
-                <Icon name="right" className="ml-auto h-[18px] w-[18px] transition-transform group-hover:translate-x-1" />
+                <Icon
+                  name="right"
+                  className="ml-auto h-[18px] w-[18px] transition-transform group-hover:translate-x-1"
+                />
               </Link>
             </li>
           );
@@ -65,7 +68,10 @@ export default function SkillExplorer() {
   return (
     <div className="mt-10 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-14">
       <p className="sr-only" aria-live="polite">
-        {skill}: {usedIn(skill).map((p) => p.title).join(', ')}
+        {skill}:{' '}
+        {usedIn(skill)
+          .map((p) => p.title)
+          .join(', ')}
       </p>
       <dl className="min-w-0 space-y-8">
         {skills.map(({ name, items }) => (
@@ -85,7 +91,9 @@ export default function SkillExplorer() {
               ))}
             </dd>
             {items.some((item) => !isUsed(item)) && (
-              <dd className="mt-1 leading-relaxed text-mute">Also: {items.filter((item) => !isUsed(item)).join(', ')}</dd>
+              <dd className="mt-1 leading-relaxed text-mute">
+                Also: {items.filter((item) => !isUsed(item)).join(', ')}
+              </dd>
             )}
             {items.includes(skill) && (
               <dd className="mb-10 mt-8 lg:hidden">

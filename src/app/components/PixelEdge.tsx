@@ -11,7 +11,13 @@ const squares = Array.from({ length: COLS * ROWS }, (_, i) => {
 
 export default function PixelEdge() {
   return (
-    <svg viewBox={`0 0 ${COLS} ${ROWS}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true" className="block h-[120px] w-full text-crimson" fill="currentColor">
+    <svg
+      viewBox={`0 0 ${COLS} ${ROWS}`}
+      preserveAspectRatio="xMidYMax slice"
+      aria-hidden="true"
+      className="block h-[120px] w-full text-crimson"
+      fill="currentColor"
+    >
       {squares.map(({ x, y }) => (
         <rect key={`${x}-${y}`} x={x + 0.1} y={y + 0.1} width="0.8" height="0.8" />
       ))}

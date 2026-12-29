@@ -57,7 +57,9 @@ const opening = [showcase[1], showcase[0], showcase[2]].map(({ project, name, re
 }));
 
 const experience =
-  'I developed and deployed three web applications for farm visits, disinfection tracking, and AI-powered hatchery analysis. DDSS digitized 100% of disinfection tracking. IntelliHatch cut manual data analysis time by about 95%.'.split(' ');
+  'I developed and deployed three web applications for farm visits, disinfection tracking, and AI-powered hatchery analysis. DDSS digitized 100% of disinfection tracking. IntelliHatch cut manual data analysis time by about 95%.'.split(
+    ' ',
+  );
 
 const others = ['freshenup-pos', 'intellifire', 'last-slice', 'doctask', 'whispr'].map(getProject);
 
@@ -69,7 +71,8 @@ export default function Home() {
         title={<Typed as="h1" className="type-hero" icon="terminal" text="Hi, I’m Raniel Roque" />}
       >
         <p className="max-w-[42ch] text-lg leading-relaxed text-mute">
-          I’m an IT and full-stack developer in Tarlac, Philippines. I built and deployed three web apps for Brookside Group of Companies with Laravel, and I also work with React and Next.js.
+          I’m an IT and full-stack developer in Tarlac, Philippines. I built and deployed three web apps for Brookside
+          Group of Companies with Laravel, and I also work with React and Next.js.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/#projects" className="button button-main">
@@ -85,7 +88,11 @@ export default function Home() {
 
       <div id="projects">
         <section className="wrap pt-20 md:pt-28">
-          <Typed className="type-section mb-12 max-w-[24ch] lg:mb-16" icon="window" text="Three apps deployed at Brookside Group of Companies" />
+          <Typed
+            className="type-section mb-12 max-w-[24ch] lg:mb-16"
+            icon="window"
+            text="Three apps deployed at Brookside Group of Companies"
+          />
           <Showcase items={showcase} />
         </section>
 
@@ -114,7 +121,9 @@ export default function Home() {
               ))}
             </p>
             <p className="mt-8 max-w-[62ch] text-lg leading-relaxed text-mute">
-              I built them with the TALL Stack (Tailwind CSS, Alpine.js, Laravel, and Livewire). My work covered the frontend interfaces, server-side logic, and database-backed features for guards, users, and permits across 5+ farm locations.
+              I built them with the TALL Stack (Tailwind CSS, Alpine.js, Laravel, and Livewire). My work covered the
+              frontend interfaces, server-side logic, and database-backed features for guards, users, and permits across
+              5+ farm locations.
             </p>
           </div>
         </GlassCard>
@@ -134,6 +143,8 @@ export default function Home() {
             alt="Raniel Roque in a barong and graduation sash"
             fill
             sizes="(min-width: 768px) 520px, 480px"
+            loading="eager"
+            fetchPriority="low"
             className="origin-[50%_19%] scale-[1.34] object-cover object-top"
           />
         </div>
@@ -178,12 +189,22 @@ export default function Home() {
                 <Icon name="download" />
                 Resume
               </a>
-              <a href="https://www.linkedin.com/in/raniel-christian-roque-1179523ba/" target="_blank" rel="noreferrer" className="button button-solid">
+              <a
+                href="https://www.linkedin.com/in/raniel-christian-roque-1179523ba/"
+                target="_blank"
+                rel="noreferrer"
+                className="button button-solid"
+              >
                 <Icon name="linkedin" />
                 LinkedIn
                 <Icon name="external" className="h-4 w-4 opacity-70" />
               </a>
-              <a href="https://github.com/Raniel-Roque" target="_blank" rel="noreferrer" className="button button-solid">
+              <a
+                href="https://github.com/Raniel-Roque"
+                target="_blank"
+                rel="noreferrer"
+                className="button button-solid"
+              >
                 <Icon name="github" />
                 GitHub
                 <Icon name="external" className="h-4 w-4 opacity-70" />
@@ -191,7 +212,10 @@ export default function Home() {
             </div>
           </div>
           <p className="mt-8 text-lg lg:mt-0 lg:text-right">
-            <a href="tel:+639983790133" className="inline-flex min-h-11 items-center gap-2.5 underline-offset-4 hover:underline">
+            <a
+              href="tel:+639983790133"
+              className="inline-flex min-h-11 items-center gap-2.5 underline-offset-4 hover:underline"
+            >
               <Icon name="phone" />
               (+63) 998-379-0133
             </a>

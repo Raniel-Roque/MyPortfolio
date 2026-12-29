@@ -6,8 +6,7 @@ import { useState } from 'react';
 import type { Project } from '../data/projects';
 import Icon from './Icon';
 
-const fit = (project: Project) =>
-  project.coverFit === 'contain' ? 'bg-[#4b4673] object-contain' : 'object-cover';
+const fit = (project: Project) => (project.coverFit === 'contain' ? 'bg-[#4b4673] object-contain' : 'object-cover');
 
 /** Large names on the left. The picture follows the pointer or keyboard. On phones each name has its own picture. */
 export default function ProjectIndex({ projects }: { projects: Project[] }) {
@@ -20,9 +19,20 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
         {projects.map((project, i) => {
           const cover = project.shots[project.cover];
           return (
-            <li key={project.slug} className="group relative lg:border-t lg:border-line lg:last:border-b" onPointerEnter={() => setAt(i)}>
+            <li
+              key={project.slug}
+              className="group relative lg:border-t lg:border-line lg:last:border-b"
+              onPointerEnter={() => setAt(i)}
+            >
               <div className="shot mb-5 aspect-[3/2] lg:hidden">
-                <Image src={cover.src} alt={`${project.title}: ${cover.caption}`} width={cover.w} height={cover.h} sizes="100vw" className={`h-full w-full ${fit(project)}`} />
+                <Image
+                  src={cover.src}
+                  alt={`${project.title}: ${cover.caption}`}
+                  width={cover.w}
+                  height={cover.h}
+                  sizes="100vw"
+                  className={`h-full w-full ${fit(project)}`}
+                />
               </div>
               <Link
                 href={`/projects/${project.slug}`}
@@ -53,7 +63,10 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
               src={project.shots[project.cover].src}
               alt=""
               fill
-              sizes="520px"
+              sizes="(min-width: 1024px) 520px, 1px"
+              // The first picture can be what a reader lands on, so it does not wait for scrolling.
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchPriority="low"
               className={`screen ${fit(project)} ${i === at ? 'screen-on' : ''}`}
             />
           ))}

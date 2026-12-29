@@ -56,7 +56,12 @@ export default function Typed({ text, as: Tag = 'h2', icon, className }: Props) 
 
   return (
     <Tag ref={ref} className={className} aria-label={count === 'done' ? undefined : text}>
-      {icon && <PixelIcon name={icon} className={count === 'waiting' ? 'typed-wait' : typeof count === 'number' ? 'arriving' : ''} />}
+      {icon && (
+        <PixelIcon
+          name={icon}
+          className={count === 'waiting' ? 'typed-wait' : typeof count === 'number' ? 'arriving' : ''}
+        />
+      )}
       {count === 'done' && text}
       {count === 'waiting' && <span className="typed-wait">{text}</span>}
       {typeof count === 'number' && (

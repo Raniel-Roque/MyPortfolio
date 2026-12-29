@@ -24,7 +24,10 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className="wrap pb-20 pt-10 md:pt-16">
-      <Link href="/#projects" className="group inline-flex min-h-11 items-center gap-2 font-medium text-mute transition-colors hover:text-ink">
+      <Link
+        href="/#projects"
+        className="group inline-flex min-h-11 items-center gap-2 font-medium text-mute transition-colors hover:text-ink"
+      >
         <Icon name="left" className="h-[18px] w-[18px] transition-transform group-hover:-translate-x-1" />
         All projects
       </Link>
@@ -66,9 +69,15 @@ export default async function ProjectPage({ params }: Props) {
 
       <nav aria-label="Next project" className="mt-20 border-t border-line pt-10 md:mt-28">
         <p className="text-mute">Next project</p>
-        <Link href={`/projects/${next.slug}`} className="group mt-1 inline-block py-1 type-section transition-colors hover:text-accent">
+        <Link
+          href={`/projects/${next.slug}`}
+          className="group mt-1 inline-block py-1 type-section transition-colors hover:text-accent"
+        >
           {next.title}
-          <Icon name="right" className="ml-3 inline h-[0.75em] w-[0.75em] align-[-0.06em] transition-transform group-hover:translate-x-1.5" />
+          <Icon
+            name="right"
+            className="ml-3 inline h-[0.75em] w-[0.75em] align-[-0.06em] transition-transform group-hover:translate-x-1.5"
+          />
         </Link>
       </nav>
     </article>

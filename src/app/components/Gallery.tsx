@@ -12,8 +12,8 @@ export default function Gallery({ shots, rows }: { shots: Shot[]; rows: number[]
   return (
     <>
       <div className="space-y-8 md:space-y-10">
-        {rows.map((row, r) => (
-          <div key={r} className="flex flex-wrap gap-x-4 gap-y-8 md:flex-nowrap md:gap-x-6">
+        {rows.map((row) => (
+          <div key={row[0]} className="flex flex-wrap gap-x-4 gap-y-8 md:flex-nowrap md:gap-x-6">
             {row.map((i) => {
               const shot = shots[i];
               const ratio = shot.w / shot.h;
@@ -37,7 +37,7 @@ export default function Gallery({ shots, rows }: { shots: Shot[]; rows: number[]
                       width={shot.w}
                       height={shot.h}
                       sizes={row.length === 1 ? '(min-width: 1240px) 1180px, 100vw' : '(min-width: 768px) 60vw, 100vw'}
-                      loading={r === 0 ? 'eager' : 'lazy'}
+                      loading="eager"
                       className="h-auto w-full"
                     />
                   </button>

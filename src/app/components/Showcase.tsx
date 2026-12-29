@@ -65,7 +65,13 @@ function Screens({
       </button>
       <div role="group" aria-label={`Screens in ${current.project.title}`} className="choices mt-5">
         {current.screens.map((screen, i) => (
-          <button key={screen.label} type="button" aria-pressed={i === active} onClick={() => onChoose(i)} className="choice">
+          <button
+            key={screen.label}
+            type="button"
+            aria-pressed={i === active}
+            onClick={() => onChoose(i)}
+            className="choice"
+          >
             {screen.label}
           </button>
         ))}
@@ -101,10 +107,7 @@ export default function Showcase({ items }: { items: Item[] }) {
     <div className="lg:grid lg:grid-cols-[4fr_8fr] lg:gap-14">
       <div ref={list} className="space-y-20 lg:space-y-0">
         {items.map((item, i) => (
-          <article
-            key={item.project.slug}
-            className="lg:flex lg:min-h-[78vh] lg:flex-col lg:justify-center"
-          >
+          <article key={item.project.slug} className="lg:flex lg:min-h-[78vh] lg:flex-col lg:justify-center">
             {/* Only the text dims. Fading the glass button too would switch its blur off. */}
             <div className={`transition-opacity duration-500 ${i === at ? '' : 'lg:opacity-75'}`}>
               <h3 className="type-item">{item.project.title}</h3>
@@ -114,13 +117,23 @@ export default function Showcase({ items }: { items: Item[] }) {
             </div>
             <div className="group relative isolate mt-7 w-fit">
               <PixelBits className="transition-transform duration-300 group-hover:-translate-x-6" />
-              <Link href={`/projects/${item.project.slug}`} aria-label={`View project: ${item.project.title}`} className="button button-glass">
+              <Link
+                href={`/projects/${item.project.slug}`}
+                aria-label={`View project: ${item.project.title}`}
+                className="button button-glass"
+              >
                 View project
                 <Icon name="right" className="h-[18px] w-[18px] transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
             <div className="mt-9 lg:hidden">
-              <Screens items={[item]} current={item} chosen={chosen} onChoose={(s) => choose(item, s)} onOpen={() => enlarge(item)} />
+              <Screens
+                items={[item]}
+                current={item}
+                chosen={chosen}
+                onChoose={(s) => choose(item, s)}
+                onOpen={() => enlarge(item)}
+              />
             </div>
           </article>
         ))}
@@ -143,7 +156,13 @@ export default function Showcase({ items }: { items: Item[] }) {
               ))}
             </div>
           </div>
-          <Screens items={items} current={items[at]} chosen={chosen} onChoose={(s) => choose(items[at], s)} onOpen={() => enlarge(items[at])} />
+          <Screens
+            items={items}
+            current={items[at]}
+            chosen={chosen}
+            onChoose={(s) => choose(items[at], s)}
+            onOpen={() => enlarge(items[at])}
+          />
         </div>
       </div>
       <Viewer

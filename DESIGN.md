@@ -2,21 +2,21 @@
 name: Raniel Roque portfolio
 description: Charcoal, one crimson, square corners, and a grid of small squares that builds the real apps.
 colors:
-  page-dark: "#15171b"
-  panel-dark: "#202329"
-  ink-dark: "#e7e9ee"
-  mute-dark: "#a9adb6"
-  line-dark: "#363a43"
-  accent-dark: "#ff6b85"
-  cell-dark: "#202328"
-  page-light: "#eef0f5"
-  panel-light: "#fcfcfe"
-  ink-light: "#181a1f"
-  mute-light: "#525661"
-  line-light: "#ccd0da"
-  accent-light: "#b41c3e"
-  cell-light: "#e1e4ec"
-  crimson: "#d4284d"
+  page-dark: '#15171b'
+  panel-dark: '#202329'
+  ink-dark: '#e7e9ee'
+  mute-dark: '#a9adb6'
+  line-dark: '#363a43'
+  accent-dark: '#ff6b85'
+  cell-dark: '#202328'
+  page-light: '#eef0f5'
+  panel-light: '#fcfcfe'
+  ink-light: '#181a1f'
+  mute-light: '#525661'
+  line-light: '#ccd0da'
+  accent-light: '#b41c3e'
+  cell-light: '#e1e4ec'
+  crimson: '#d4284d'
 typography:
   heading:
     fontFamily: Archivo
@@ -79,7 +79,7 @@ Text boxes are frosted glass (`GlassCard.tsx`, `.glass`). Crimson squares sit be
 - `PixelStage.tsx` draws the opening. Squares are 24px apart (16px on phones) and start from the corner of the app screen, so both line up.
 - To change apps, the squares turn crimson and rebuild the next screenshot from left to right in 1.7 seconds.
 - Squares behind text marked `data-quiet` stay plain, so the words are easy to read.
-- `PixelEdge.tsx` leads into the crimson contact band. 
+- `PixelEdge.tsx` leads into the crimson contact band.
 - `lib/usePixelSwap.ts` uses the same squares to change one picture into the next, in Certificates and in the picture viewer. Use the grid only for these: the start, the end, changing a picture, and the corners behind glass.
 
 ## Motion

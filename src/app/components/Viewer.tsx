@@ -1,7 +1,15 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+} from 'react';
 import type { Shot } from '../data/projects';
 import { findOnPage, flightPath } from '../lib/flight';
 import { prefersStill } from '../lib/pixels';
@@ -19,7 +27,16 @@ const curve = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
 function Icon({ d }: { d: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-5 w-5"
+      aria-hidden="true"
+    >
       <path d={d} />
     </svg>
   );
@@ -113,7 +130,11 @@ export default function Viewer({ shots, index, onChange }: Props) {
   useEffect(() => {
     const row = strip.current;
     const thumb = index === null ? null : (row?.children[index] as HTMLElement | undefined);
-    if (row && thumb) row.scrollTo({ left: thumb.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2, behavior: prefersStill() ? 'instant' : 'smooth' });
+    if (row && thumb)
+      row.scrollTo({
+        left: thumb.offsetLeft - (row.clientWidth - thumb.offsetWidth) / 2,
+        behavior: prefersStill() ? 'instant' : 'smooth',
+      });
   }, [index]);
 
   const go = (to: number) => {
@@ -149,7 +170,11 @@ export default function Viewer({ shots, index, onChange }: Props) {
     fade(0, CLOSE);
     if (target) {
       box.dataset.flying = '';
-      picture.animate(flightPath(target, picture, shot).reverse(), { duration: CLOSE, easing: 'cubic-bezier(0.5, 0, 0.1, 1)', fill: 'forwards' });
+      picture.animate(flightPath(target, picture, shot).reverse(), {
+        duration: CLOSE,
+        easing: 'cubic-bezier(0.5, 0, 0.1, 1)',
+        fill: 'forwards',
+      });
       lift(target);
     } else picture.animate({ opacity: [1, 0] }, { duration: CLOSE * 0.7, fill: 'forwards' });
     closing.current = window.setTimeout(finish, CLOSE);
@@ -177,12 +202,21 @@ export default function Viewer({ shots, index, onChange }: Props) {
     const { x, y, times } = point.current;
     const { clientWidth: W, clientHeight: H } = view;
     const animate = (dx: number, dy: number, scale: number) => {
-      if (!prefersStill()) picture.animate({ transform: [`translate(${dx}px, ${dy}px) scale(${scale})`, 'none'] }, { duration: 420, easing: curve });
+      if (!prefersStill())
+        picture.animate(
+          { transform: [`translate(${dx}px, ${dy}px) scale(${scale})`, 'none'] },
+          { duration: 420, easing: curve },
+        );
     };
     if (zoom) {
-      view.scrollTo({ left: zoom.w / 2 + x * times - x - W / 2, top: zoom.h / 2 + y * times - y - H / 2, behavior: 'instant' });
+      view.scrollTo({
+        left: zoom.w / 2 + x * times - x - W / 2,
+        top: zoom.h / 2 + y * times - y - H / 2,
+        behavior: 'instant',
+      });
       animate(W / 2 + view.scrollLeft - zoom.w / 2, H / 2 + view.scrollTop - zoom.h / 2, 1 / times);
-      const track = () => (zoomed.current = { x: zoom.w / 2 - view.scrollLeft - W / 2, y: zoom.h / 2 - view.scrollTop - H / 2 });
+      const track = () =>
+        (zoomed.current = { x: zoom.w / 2 - view.scrollLeft - W / 2, y: zoom.h / 2 - view.scrollTop - H / 2 });
       track();
       view.addEventListener('scroll', track);
       return () => view.removeEventListener('scroll', track);
@@ -206,7 +240,10 @@ export default function Viewer({ shots, index, onChange }: Props) {
     if (zoom || !shot) return false;
     const r = e.currentTarget.getBoundingClientRect();
     const fit = Math.min(r.width / shot.w, r.height / shot.h);
-    return Math.abs(e.clientX - r.left - r.width / 2) > (shot.w * fit) / 2 || Math.abs(e.clientY - r.top - r.height / 2) > (shot.h * fit) / 2;
+    return (
+      Math.abs(e.clientX - r.left - r.width / 2) > (shot.w * fit) / 2 ||
+      Math.abs(e.clientY - r.top - r.height / 2) > (shot.h * fit) / 2
+    );
   };
 
   // A mouse drags a zoomed picture. A finger swipes between pictures, or scrolls a zoomed one natively.
@@ -264,10 +301,23 @@ export default function Viewer({ shots, index, onChange }: Props) {
             <div data-chrome className="flex min-h-[3.25rem] items-center gap-2">
               <p className="min-w-0 flex-1 pr-2 font-semibold leading-snug sm:text-lg" aria-live="polite">
                 {shot.caption}
-                {shots.length > 1 && <span className="ml-3 whitespace-nowrap text-base font-normal tabular-nums text-mute">{`${index + 1} of ${shots.length}`}</span>}
+                {shots.length > 1 && (
+                  <span className="ml-3 whitespace-nowrap text-base font-normal tabular-nums text-mute">{`${index + 1} of ${shots.length}`}</span>
+                )}
               </p>
-              <button type="button" className="square-button" aria-label={zoom ? 'Zoom out' : 'Zoom in'} onClick={() => toggleZoom()}>
-                <Icon d={zoom ? 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M20 20l-4.9-4.9M8 10.5h5' : 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M20 20l-4.9-4.9M8 10.5h5M10.5 8v5'} />
+              <button
+                type="button"
+                className="square-button"
+                aria-label={zoom ? 'Zoom out' : 'Zoom in'}
+                onClick={() => toggleZoom()}
+              >
+                <Icon
+                  d={
+                    zoom
+                      ? 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M20 20l-4.9-4.9M8 10.5h5'
+                      : 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M20 20l-4.9-4.9M8 10.5h5M10.5 8v5'
+                  }
+                />
               </button>
               <button type="button" className="square-button" aria-label="Close" onClick={close}>
                 <Icon d="M6 6l12 12M18 6L6 18" />
@@ -283,7 +333,11 @@ export default function Viewer({ shots, index, onChange }: Props) {
                   onPointerUp={onPointerUp}
                   onClick={onPictureClick}
                 >
-                  <div ref={stage} className="relative h-full w-full" style={zoom ? { width: zoom.w, height: zoom.h } : undefined}>
+                  <div
+                    ref={stage}
+                    className="relative h-full w-full"
+                    style={zoom ? { width: zoom.w, height: zoom.h } : undefined}
+                  >
                     {shots.map((s, i) => (
                       <Image
                         key={s.src}
@@ -294,7 +348,9 @@ export default function Viewer({ shots, index, onChange }: Props) {
                         fill
                         draggable={false}
                         loading={isNear(i) ? 'eager' : 'lazy'}
-                        sizes={zoom && i === index ? '(max-width: 639px) 250vw, 2400px' : '(min-width: 1280px) 1200px, 100vw'}
+                        sizes={
+                          zoom && i === index ? '(max-width: 639px) 250vw, 2400px' : '(min-width: 1280px) 1200px, 100vw'
+                        }
                         className={`select-none object-contain ${i === index ? '' : 'opacity-0'} ${isNear(i) ? '' : 'hidden'}`}
                       />
                     ))}

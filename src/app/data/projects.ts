@@ -1,10 +1,7 @@
 export type Shot = { src: string; w: number; h: number; caption: string };
 
-export type Kind = 'web' | 'mobile' | 'desktop' | 'hardware' | 'game';
-
 export type Project = {
   slug: string;
-  kinds: Kind[];
   /** Names match data/skills.ts, so the skills section can link to the project. */
   tech: string[];
   title: string;
@@ -30,7 +27,6 @@ const BROOKSIDE = 'Brookside Group of Companies';
 export const projects: Project[] = [
   {
     slug: 'fvp',
-    kinds: ['web'],
     tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS', 'MySQL', 'Docker', 'Chart.js'],
     title: 'Farm Visit Portal (FVP)',
     short: 'A farm visit slip system that lets security manage users, locations, and visit slips in one place.',
@@ -63,10 +59,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'intellifire',
-    kinds: ['hardware', 'web', 'mobile'],
     tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS', 'Firebase', 'Arduino', 'RESTful APIs'],
     title: 'IntelliFire',
-    short: 'An automatic fire alarm that detects gas and fire with Arduino sensors and reports to a web app and an Android app.',
+    short:
+      'An automatic fire alarm that detects gas and fire with Arduino sensors and reports to a web app and an Android app.',
     summary:
       'An IoT-based fire detection system using Arduino and Firebase for real-time monitoring and alerts. The system achieved 95% detection accuracy in testing, with alerts within 2 seconds of hazard detection.',
     client: 'Freelance commission',
@@ -96,8 +92,18 @@ export const projects: Project[] = [
   },
   {
     slug: 'intellihatch',
-    kinds: ['web'],
-    tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS', 'MySQL', 'Redis', 'Docker', 'Chart.js', 'OpenRouter', 'RESTful APIs'],
+    tech: [
+      'TALL Stack',
+      'Laravel',
+      'PHP',
+      'Tailwind CSS',
+      'MySQL',
+      'Redis',
+      'Docker',
+      'Chart.js',
+      'OpenRouter',
+      'RESTful APIs',
+    ],
     title: 'IntelliHatch',
     short: 'A hatchery system that collects checklist forms and uses AI to analyze and report on what was submitted.',
     summary:
@@ -129,10 +135,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'ddss',
-    kinds: ['web'],
     tech: ['TALL Stack', 'Laravel', 'PHP', 'Tailwind CSS', 'MySQL', 'Redis', 'Docker'],
     title: 'Digital Disinfection Slip System (DDSS)',
-    short: 'Tracks truck disinfection at farm facilities. Guards follow trips on a phone, and admins manage trucks, locations, and reports.',
+    short:
+      'Tracks truck disinfection at farm facilities. Guards follow trips on a phone, and admins manage trucks, locations, and reports.',
     summary:
       'A digital disinfection slip system for tracking truck disinfection at agricultural facilities. The system digitized 100% of disinfection tracking processes, eliminating paper waste and improving audit compliance.',
     client: BROOKSIDE,
@@ -162,10 +168,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'freshenup-pos',
-    kinds: ['desktop', 'mobile'],
     tech: ['TypeScript', 'React', 'Tailwind CSS', 'SQLite', 'Capacitor', 'Electron'],
     title: 'FreshenUp POS',
-    short: 'An offline point-of-sale app for Windows and Android that takes orders, works out the change, and reports sales.',
+    short:
+      'An offline point-of-sale app for Windows and Android that takes orders, works out the change, and reports sales.',
     summary:
       'A point-of-sale system that runs on Windows and Android from one codebase and works fully offline. It covers dine-in and take-out orders, the menu, payments, and sales reports.',
     client: 'Freelance project',
@@ -174,7 +180,12 @@ export const projects: Project[] = [
       { src: `${img}freshenup-pos/Order.png`, w: 1920, h: 920, caption: 'Taking an order, with sample items' },
       { src: `${img}freshenup-pos/Reports.png`, w: 1920, h: 920, caption: 'Sales report, with sample data' },
       { src: `${img}freshenup-pos/Menu.png`, w: 1920, h: 920, caption: 'Menu management, with sample items' },
-      { src: `${img}freshenup-pos/Mobile.png`, w: 1000, h: 2164, caption: 'Taking an order on a phone-sized screen, with sample items' },
+      {
+        src: `${img}freshenup-pos/Mobile.png`,
+        w: 1000,
+        h: 2164,
+        caption: 'Taking an order on a phone-sized screen, with sample items',
+      },
     ],
     cover: 0,
     rows: [[0], [1, 3], [2]],
@@ -196,22 +207,27 @@ export const projects: Project[] = [
   },
   {
     slug: 'doctask',
-    kinds: ['web'],
     tech: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Convex', 'Clerk', 'Liveblocks', 'Tiptap', 'Electron'],
     title: 'DocTask',
-    short: 'My capstone: a progressive web app where student teams write documents, track tasks, and get adviser feedback together.',
+    short:
+      'My capstone: a progressive web app where student teams write documents, track tasks, and get adviser feedback together.',
     summary:
       'A collaborative documentation and project management platform for admins, advisers, and students taking part in capstone projects. The application supported 50+ student teams with real-time collaboration, reducing project documentation time by 40%.',
     client: 'Personal project',
     date: 'Dec 2024 – Nov 2025',
     shots: [
-      { src: `${img}doctask/Student.png`, w: 512, h: 288, caption: 'Student home with document progress' },
-      { src: `${img}doctask/Login.png`, w: 512, h: 288, caption: 'Login' },
-      { src: `${img}doctask/Tasks.png`, w: 512, h: 288, caption: 'Task assignment' },
-      { src: `${img}doctask/Word.png`, w: 512, h: 288, caption: 'Document editor' },
+      {
+        src: `${img}doctask/Home.png`,
+        w: 1920,
+        h: 920,
+        caption: 'Student home with document progress, with sample data',
+      },
+      { src: `${img}doctask/SignIn.png`, w: 1920, h: 920, caption: 'Login' },
+      { src: `${img}doctask/Assignments.png`, w: 1920, h: 920, caption: 'Task assignment, with sample data' },
+      { src: `${img}doctask/Editor.png`, w: 1920, h: 920, caption: 'Document editor, with a sample chapter' },
     ],
-    cover: 1,
-    rows: [[0, 2], [3, 1]],
+    cover: 0,
+    rows: [[0], [2, 3], [1]],
     sections: [
       {
         heading: 'The problem',
@@ -231,7 +247,6 @@ export const projects: Project[] = [
   },
   {
     slug: 'whispr',
-    kinds: ['mobile'],
     tech: ['Flutter', 'Dart', 'Firebase'],
     title: 'Whispr',
     short: 'An Android messaging app built with Flutter and Firebase.',
@@ -251,7 +266,9 @@ export const projects: Project[] = [
     sections: [
       {
         heading: 'The goal',
-        body: ['To create a project that would allow me to learn and practice Flutter development and a NoSQL environment.'],
+        body: [
+          'To create a project that would allow me to learn and practice Flutter development and a NoSQL environment.',
+        ],
       },
       {
         heading: 'The result',
@@ -263,7 +280,6 @@ export const projects: Project[] = [
   },
   {
     slug: 'last-slice',
-    kinds: ['game'],
     tech: ['Unity', 'C#'],
     title: 'Last Slice',
     short: 'A silly choose-your-own-adventure game in Unity, where every decision leads to a wildly different outcome.',
@@ -278,7 +294,10 @@ export const projects: Project[] = [
       caption: `Scene ${n}`,
     })),
     cover: 1,
-    rows: [[0, 1], [2, 3]],
+    rows: [
+      [0, 1],
+      [2, 3],
+    ],
     sections: [
       {
         heading: 'The story',

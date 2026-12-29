@@ -1,25 +1,25 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
-import Navigation from "./components/Navigation";
-import Footer from "./components/Footer";
-import Reveals from "./components/Reveals";
-import "./globals.css";
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import Navigation from './components/Navigation';
+import Footer from './components/Footer';
+import Reveals from './components/Reveals';
+import './globals.css';
 
 const archivo = localFont({
-  src: "./fonts/Archivo.woff2",
-  variable: "--font-archivo",
-  weight: "400 800",
+  src: './fonts/Archivo.woff2',
+  variable: '--font-archivo',
+  weight: '400 800',
   // Headings use the wide end of the font.
-  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
+  declarations: [{ prop: 'font-stretch', value: '100% 125%' }],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Raniel Roque | Full-stack developer",
-    template: "%s | Raniel Roque",
+    default: 'Raniel Roque | Full-stack developer',
+    template: '%s | Raniel Roque',
   },
   description:
-    "Raniel Roque is an IT and full-stack developer in Tarlac, Philippines, building web applications with Laravel, React, and Next.js.",
+    'Raniel Roque is an IT and full-stack developer in Tarlac, Philippines, building web applications with Laravel, React, and Next.js.',
 };
 
 // Runs before first paint: a saved light theme does not flash dark, and reveals only hide content when scripts work.
@@ -31,12 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`dark ${archivo.variable}`}
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`dark ${archivo.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
